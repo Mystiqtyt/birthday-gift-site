@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #09070c;
+  --velvet-dark: #130b20;
+  --velvet-plum: #1d1033;
+  --amethyst: #5c249e;
+  --amethyst-soft: #9e7ad4;
+  --crimson: #d4192c;
+  --crimson-dark: #9e1020;
+  --ivory: #f4eff8;
+  --ivory-muted: #a496b8;
+
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-romantic: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #050408;
+    color: var(--ivory);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background-color: var(--crimson);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-romantic {
+  font-family: var(--font-romantic);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Romantic chapter velvet wine-rose gradients */
+.romantic-surface {
+  background: linear-gradient(155deg, #250b1c 0%, #3d142b 46%, #180915 100%);
+}
+
+.romantic-surface-soft {
+  background: linear-gradient(168deg, #1b0916 0%, #2f1024 52%, #130712 100%);
+}
+
+.romantic-card {
+  background: linear-gradient(145deg, rgba(61, 20, 43, 0.72) 0%, rgba(24, 9, 21, 0.88) 100%);
+}
+
+/* Tactile cylindrical depth for the 4 combination lock drums */
+.drum-cylinder {
+  background: linear-gradient(
+    180deg,
+    #07040c 0%,
+    #180e29 28%,
+    #22133a 50%,
+    #180e29 72%,
+    #07040c 100%
+  );
+  box-shadow:
+    inset 0 18px 22px -8px rgba(0, 0, 0, 0.85),
+    inset 0 -18px 22px -8px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
