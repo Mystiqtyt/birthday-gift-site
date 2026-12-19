@@ -1,8 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { SITE_CONFIG } from '../data/presentation';
+import { IconSwap, PRESS_SCALE_CLASS } from './MotionPrimitives';
 
-export const AudioToggle: React.FC = () => {
+interface AudioToggleProps {
+  romantic?: boolean;
+}
+
+export const AudioToggle: React.FC<AudioToggleProps> = ({ romantic = false }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -35,13 +40,23 @@ export const AudioToggle: React.FC = () => {
         disabled={missing}
         aria-label={playing ? 'Выключить звук' : 'Включить звук'}
         title={missing ? 'Добавьте public/media/audio/theme.mp3' : undefined}
-        className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${
+        className={`relative flex h-9 w-9 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-40 ${
           playing
-            ? 'bg-[#D4192C] text-white'
-            : 'bg-[#09070C]/55 text-[#F4EFF8]/85 hover:bg-[#1D1033]'
-        } disabled:opacity-35`}
+            ? romantic
+              ? 'glass-btn-rose text-white'
+              : 'glass-btn-primary text-white'
+            : romantic
+              ? 'text-[#E6C6D6] hover:bg-white/10 hover:text-[#FDF2F7]'
+              : 'text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC]'
+        }`}
       >
-        {playing ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+        <IconSwap activeKey={playing ? 'on' : 'off'}>
+          {playing ? (
+            <Volume2 className="h-4 w-4" strokeWidth={1.75} />
+          ) : (
+            <VolumeX className="h-4 w-4" strokeWidth={1.75} />
+          )}
+        </IconSwap>
       </button>
     </>
   );

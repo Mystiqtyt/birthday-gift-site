@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HelpCircle, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/presentation';
 import { playDrumTick, playErrorThud, playUnlockClick } from '../utils/sound';
+import { MOTION_SPRING_PANEL, PRESS_SCALE_CLASS } from './MotionPrimitives';
 
 interface LockScreenProps {
   onUnlock: () => void;
@@ -27,6 +28,7 @@ const CombinationDrum: React.FC<DrumProps> = ({
 }) => {
   const dragStartY = useRef<number | null>(null);
   const wheelStamp = useRef(0);
+  const reduce = useReducedMotion();
 
   const handleWheel = (e: React.WheelEvent) => {
     e.stopPropagation();
@@ -76,10 +78,10 @@ const CombinationDrum: React.FC<DrumProps> = ({
           onStep(1);
         }
       }}
-      className={`drum-cylinder relative flex h-[220px] select-none flex-col items-center justify-between overflow-hidden rounded-[8px] border transition-colors ${
+      className={`glass-drum relative flex h-[208px] select-none flex-col items-center justify-between overflow-hidden rounded-[16px] border transition-colors duration-150 ease-out ${
         isFocused
-          ? 'border-[rgba(212,25,44,0.65)]'
-          : 'border-[rgba(158,122,212,0.22)]'
+          ? 'border-[#F43F5E]/65 ring-2 ring-[#A855F7]/25'
+          : 'border-white/12'
       }`}
     >
       {/* Top clickable digit (-1) */}
@@ -92,18 +94,18 @@ const CombinationDrum: React.FC<DrumProps> = ({
           onFocus();
           onStep(-1);
         }}
-        className="font-display tabular-nums flex h-[64px] w-full items-center justify-center text-xl font-light text-[#6E5C8A] transition-colors hover:text-[#B9A7D6]"
+        className="font-display tabular-nums flex h-[62px] w-full items-center justify-center text-[19px] font-medium text-[#9B89B5] transition-colors duration-150 ease-out hover:text-[#F8F4FC]"
       >
         {prevVal}
       </button>
 
-      {/* Active center digit */}
+      {/* Active center digit — exact 4px text swap */}
       <motion.span
         key={value}
-        initial={{ y: -12, opacity: 0.35 }}
+        initial={reduce ? { opacity: 0.4 } : { y: -4, opacity: 0.35 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="font-display tabular-nums pointer-events-none text-[42px] font-medium leading-none text-[#F4EFF8]"
+        transition={{ duration: 0.15, ease: 'easeOut' }}
+        className="font-display tabular-nums pointer-events-none text-[40px] font-extrabold leading-none tracking-[-0.03em] text-[#F8F4FC]"
       >
         {value}
       </motion.span>
@@ -118,7 +120,7 @@ const CombinationDrum: React.FC<DrumProps> = ({
           onFocus();
           onStep(1);
         }}
-        className="font-display tabular-nums flex h-[64px] w-full items-center justify-center text-xl font-light text-[#6E5C8A] transition-colors hover:text-[#B9A7D6]"
+        className="font-display tabular-nums flex h-[62px] w-full items-center justify-center text-[19px] font-medium text-[#9B89B5] transition-colors duration-150 ease-out hover:text-[#F8F4FC]"
       >
         {nextVal}
       </button>
@@ -127,14 +129,28 @@ const CombinationDrum: React.FC<DrumProps> = ({
 };
 
 export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
-  // Start slightly offset from the code so the user can dial or type it
   const [digits, setDigits] = useState<number[]>([0, 0, 0, 0]);
   const [activeCol, setActiveCol] = useState<number>(0);
   const [status, setStatus] = useState<'idle' | 'error' | 'unlocked'>('idle');
   const [errorCount, setErrorCount] = useState(0);
   const [showHints, setShowHints] = useState(false);
+
+  const reduce = useReducedMotion();
   const typedCount = useRef(0);
   const errorTimerRef = useRef<number | null>(null);
+  const hintsTriggerRef = useRef<HTMLButtonElement>(null);
+  const hintsCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (showHints) {
+      hintsCloseRef.current?.focus();
+    }
+  }, [showHints]);
+
+  const closeHints = useCallback(() => {
+    setShowHints(false);
+    window.requestAnimationFrame(() => hintsTriggerRef.current?.focus());
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -153,7 +169,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
         setStatus('unlocked');
         playUnlockClick();
         navigator.vibrate?.(24);
-        window.setTimeout(() => onUnlock(), 420);
+        window.setTimeout(() => onUnlock(), 340);
       } else {
         setStatus('error');
         setErrorCount((c) => c + 1);
@@ -178,13 +194,12 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
     });
   }, []);
 
-  // Direct keyboard typing: typing 4 digits fills drums left-to-right
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (showHints) {
         if (e.key === 'Escape') {
           e.preventDefault();
-          setShowHints(false);
+          closeHints();
         }
         return;
       }
@@ -222,7 +237,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCol, attemptUnlock, digits, showHints, status]);
+  }, [activeCol, attemptUnlock, closeHints, digits, showHints, status]);
 
   const errorMessage =
     SITE_CONFIG.wrongCodeMessages.length > 0
@@ -237,137 +252,202 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
     <motion.section
       aria-label="Кодовый замок"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.04 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="relative flex h-full w-full flex-col items-center justify-between bg-[#09070C] px-6 py-10"
+      animate={{ opacity: 1, transition: { duration: 0.25, ease: 'easeOut' } }}
+      exit={
+        reduce
+          ? { opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }
+          : { opacity: 0, scale: 0.99, transition: { duration: 0.15, ease: 'easeOut' } }
+      }
+      className="relative flex h-full w-full flex-col items-center justify-between px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(26px,env(safe-area-inset-bottom))]"
     >
-      {/* Minimal top status indicator + discreet hints trigger */}
-      <div className="relative flex min-h-[40px] w-full items-center justify-center">
-        <div role="status" aria-live="polite" className="flex items-center gap-2.5">
+      {/* Top Floating Optical Glass Pill Bar */}
+      <div className="glass-pill flex min-h-[48px] w-full max-w-[348px] items-center justify-between rounded-full py-1 pr-1.5 pl-4">
+        <div role="status" aria-live="polite" className="flex min-w-0 items-center gap-2.5">
           <span
-            className={`h-2 w-2 rounded-full transition-colors duration-300 ${
+            aria-hidden="true"
+            className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 ease-out ${
               status === 'unlocked'
-                ? 'bg-[#9E7AD4]'
+                ? 'bg-[#34D399]'
                 : status === 'error'
-                  ? 'bg-[#D4192C]'
-                  : 'bg-[#D4192C]/70'
+                  ? 'bg-[#FF4D6A]'
+                  : 'bg-[#E11D48]'
             }`}
           />
           <span
-            className={`font-display text-[11px] font-light tracking-[0.2em] uppercase transition-colors ${
-              status === 'error' ? 'text-[#F4EFF8]' : 'text-[#A496B8]'
+            className={`truncate text-xs font-semibold tracking-[0.06em] uppercase transition-colors duration-150 ease-out ${
+              status === 'error' ? 'text-[#FF4D6A]' : 'text-[#F8F4FC]'
             }`}
           >
-            {status === 'error' ? errorMessage : 'Код'}
+            {status === 'error' ? errorMessage : 'Код доступа'}
           </span>
         </div>
 
         {hasHints && (
           <button
+            ref={hintsTriggerRef}
             type="button"
             onClick={() => setShowHints((prev) => !prev)}
             aria-label={showHints ? 'Закрыть подсказки' : 'Подсказки к коду'}
             aria-expanded={showHints}
-            className="absolute right-0 flex h-10 w-10 items-center justify-center rounded-full bg-[#130B20] text-[#B9A7D6] transition-colors hover:bg-[#190D2B] hover:text-[#F4EFF8]"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
           >
-            <HelpCircle className="h-4 w-4" />
+            <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
           </button>
         )}
       </div>
 
-      {/* Centerpiece: 4 Mechanical Combination Drums */}
-      <motion.div
-        animate={status === 'error' ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }}
-        transition={{ duration: 0.38 }}
-        className="relative w-full max-w-[330px]"
-      >
-        {/* Horizontal crimson alignment wire behind the active digit row */}
+      {/* Centerpiece: Refractive Caustic Core + Layered Optical Glass Plates + 4 Cylindrical Drums */}
+      <div className="relative flex w-full max-w-[348px] flex-col items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[-14px] top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
+          className="pointer-events-none absolute -inset-6 rounded-[40px] bg-[radial-gradient(60%_55%_at_24%_40%,rgba(147,51,234,0.42),transparent_70%),radial-gradient(60%_55%_at_78%_60%,rgba(225,29,72,0.42),transparent_70%)] blur-xl"
+        />
+        <div
+          aria-hidden="true"
+          className="glass-pane-echo pointer-events-none absolute -top-4 -right-2.5 -left-2.5 bottom-4 rounded-[32px]"
+        />
+
+        <motion.div
+          animate={
+            status === 'error' && !reduce ? { x: [0, -8, 8, -4, 4, 0] } : { x: 0 }
+          }
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="glass-panel relative z-10 w-full rounded-[28px] p-3"
         >
-          <span className="h-2.5 w-1.5 bg-[#D4192C]" />
-          <span className="h-[1px] flex-1 bg-[#D4192C]/45" />
-          <span className="h-2.5 w-1.5 bg-[#D4192C]" />
-        </div>
-
-        <div className="relative z-10 grid grid-cols-4 gap-2.5">
-          {digits.map((digit, idx) => (
-            <CombinationDrum
-              key={idx}
-              index={idx}
-              value={digit}
-              isFocused={activeCol === idx}
-              onStep={(delta) => stepDrum(idx, delta)}
-              onFocus={() => setActiveCol(idx)}
+          {/* Optical horizontal lens alignment rail across center digits */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
+          >
+            <span
+              className={`h-3 w-1 rounded-full transition-colors duration-150 ease-out ${
+                status === 'error'
+                  ? 'bg-[#FF4D6A]'
+                  : status === 'unlocked'
+                    ? 'bg-[#34D399]'
+                    : 'bg-[#A855F7]'
+              }`}
             />
-          ))}
-        </div>
-      </motion.div>
+            <span
+              className={`h-[1px] flex-1 transition-colors duration-150 ease-out ${
+                status === 'error'
+                  ? 'bg-[#FF4D6A]/45'
+                  : status === 'unlocked'
+                    ? 'bg-[#34D399]/45'
+                    : 'bg-gradient-to-r from-[#A855F7]/50 via-[#F43F5E]/40 to-[#E11D48]/50'
+              }`}
+            />
+            <span
+              className={`h-3 w-1 rounded-full transition-colors duration-150 ease-out ${
+                status === 'error'
+                  ? 'bg-[#FF4D6A]'
+                  : status === 'unlocked'
+                    ? 'bg-[#34D399]'
+                    : 'bg-[#E11D48]'
+              }`}
+            />
+          </div>
 
-      {/* Single Clean Action */}
-      <div className="flex w-full max-w-[330px] flex-col items-center gap-3">
+          <div className="glass-well relative z-10 grid grid-cols-4 gap-2 rounded-[20px] p-1.5">
+            {digits.map((digit, idx) => (
+              <CombinationDrum
+                key={idx}
+                index={idx}
+                value={digit}
+                isFocused={activeCol === idx}
+                onStep={(delta) => stepDrum(idx, delta)}
+                onFocus={() => setActiveCol(idx)}
+              />
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Action Pill */}
+      <div className="flex w-full max-w-[348px] flex-col items-center gap-3">
         <button
           type="button"
           onClick={() => attemptUnlock(digits)}
-          className="font-display min-h-[52px] w-full rounded-[8px] bg-[#D4192C] text-xs font-medium tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#E82035] active:scale-[0.98]"
+          className={`glass-btn-primary font-display min-h-[54px] w-full rounded-full text-sm font-bold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS}`}
         >
           Открыть
         </button>
 
         {SITE_CONFIG.previewMode && (
-          <span className="tabular-nums text-[11px] text-[#A496B8]">
+          <span className="glass-pill tabular-nums inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium text-[#CFC3E0]">
             {SITE_CONFIG.accessCode}
           </span>
         )}
       </div>
 
-      {/* Discreet 4-Digit Clues Overlay */}
+      {/* Frosted Optical Glass Hints Sheet — anchored origin-top-right toward '?' trigger */}
       <AnimatePresence>
         {showHints && (
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Подсказки к коду"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 z-30 flex flex-col justify-between bg-[#130B20]/98 px-7 py-10 backdrop-blur-sm"
+            initial={
+              reduce
+                ? { opacity: 0 }
+                : { opacity: 0, y: 12, scale: 0.98, filter: 'blur(4px)' }
+            }
+            animate={
+              reduce
+                ? { opacity: 1, transition: { duration: 0.15, ease: 'easeOut' } }
+                : {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    filter: 'blur(0px)',
+                    transition: MOTION_SPRING_PANEL,
+                  }
+            }
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }
+                : {
+                    opacity: 0,
+                    y: -12,
+                    scale: 0.99,
+                    filter: 'blur(4px)',
+                    transition: { duration: 0.15, ease: 'easeOut' },
+                  }
+            }
+            className="absolute inset-0 z-30 flex origin-top-right flex-col justify-between overflow-y-auto overscroll-contain bg-[#09060E]/92 px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(26px,env(safe-area-inset-bottom))] backdrop-blur-2xl"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-display text-xs font-medium tracking-[0.18em] text-[#F4EFF8] uppercase">
-                Подсказки
+            <div className="glass-pill flex min-h-[48px] items-center justify-between rounded-full py-1 pr-1.5 pl-4">
+              <span className="font-display text-xs font-bold tracking-[0.08em] text-[#F8F4FC] uppercase">
+                Подсказки к коду
               </span>
               <button
+                ref={hintsCloseRef}
                 type="button"
-                onClick={() => setShowHints(false)}
+                onClick={closeHints}
                 aria-label="Закрыть подсказки"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#190D2B] text-[#F4EFF8] transition-colors hover:bg-[#D4192C]"
+                className={`flex h-10 w-10 items-center justify-center rounded-full text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
 
-            <ol className="flex flex-col gap-5">
+            <ol className="glass-panel my-5 flex flex-col divide-y divide-white/10 rounded-[24px] px-5 py-2">
               {SITE_CONFIG.lockHints.map((hint, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-baseline gap-4 border-b border-[rgba(158,122,212,0.16)] pb-4 last:border-b-0 last:pb-0"
-                >
-                  <span className="font-display tabular-nums text-base font-medium text-[#D4192C]">
+                <li key={idx} className="flex items-start gap-3.5 py-4">
+                  <span className="glass-well font-display tabular-nums mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#FF4D6A]">
                     {idx + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-[#F4EFF8]">{hint}</span>
+                  <span className="text-pretty text-sm leading-relaxed text-[#F8F4FC]">
+                    {hint}
+                  </span>
                 </li>
               ))}
             </ol>
 
             <button
               type="button"
-              onClick={() => setShowHints(false)}
-              className="font-display min-h-[48px] w-full rounded-[8px] border border-[rgba(158,122,212,0.3)] text-xs font-medium tracking-[0.16em] text-[#F4EFF8] uppercase transition-colors hover:border-[#D4192C] hover:bg-[#D4192C]"
+              onClick={closeHints}
+              className={`glass-btn-soft font-display min-h-[50px] w-full rounded-full text-xs font-bold tracking-[0.08em] uppercase ${PRESS_SCALE_CLASS}`}
             >
               К замку
             </button>

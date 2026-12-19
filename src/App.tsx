@@ -1,10 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, Lock } from 'lucide-react';
 import { SLIDES } from './data/presentation';
 import { LockScreen } from './components/LockScreen';
 import { SlideView } from './components/SlideView';
 import { AudioToggle } from './components/AudioToggle';
+import {
+  MOTION_SPRING_INDICATOR,
+  PRESS_SCALE_CLASS,
+  suppressThemeTransitions,
+} from './components/MotionPrimitives';
 
 export const App: React.FC = () => {
   const [unlocked, setUnlocked] = useState(false);
@@ -12,6 +17,7 @@ export const App: React.FC = () => {
   const [direction, setDirection] = useState(1);
   const [giftOpened, setGiftOpened] = useState(false);
 
+  const reduce = useReducedMotion();
   const touchStartY = useRef<number | null>(null);
   const wheelLock = useRef<number>(0);
 
@@ -52,8 +58,20 @@ export const App: React.FC = () => {
 
   const handleWheel = (e: React.WheelEvent) => {
     if (!unlocked) return;
+    const target = e.target as Element | null;
+    if (target?.closest('input, textarea, select')) return;
+
+    const scroller = target?.closest<HTMLElement>('.slide-scroll');
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+      const canScroll =
+        e.deltaY > 0
+          ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2
+          : scroller.scrollTop > 2;
+      if (canScroll) return;
+    }
+
     const now = Date.now();
-    if (now - wheelLock.current < 520) return;
+    if (now - wheelLock.current < 480) return;
     if (Math.abs(e.deltaY) < 28) return;
     wheelLock.current = now;
     if (e.deltaY > 0) goNext();
@@ -61,8 +79,13 @@ export const App: React.FC = () => {
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    const targetTag = (e.target as HTMLElement | null)?.tagName;
-    if (targetTag === 'INPUT' || targetTag === 'TEXTAREA') {
+    const target = e.target as Element | null;
+    const scroller = target?.closest<HTMLElement>('.slide-scroll');
+    const scrollable = scroller && scroller.scrollHeight > scroller.clientHeight + 2;
+    if (
+      target?.closest('input, textarea, select, button, video, [role="spinbutton"]') ||
+      scrollable
+    ) {
       touchStartY.current = null;
       return;
     }
@@ -80,88 +103,106 @@ export const App: React.FC = () => {
 
   const activeSlide = SLIDES[currentIndex];
   const isRomantic = unlocked && activeSlide.mood === 'romantic';
+  const prevMoodRef = useRef(isRomantic);
+
+  // Suppress smeared color transitions across the theme/mood switch
+  useEffect(() => {
+    if (prevMoodRef.current !== isRomantic) {
+      suppressThemeTransitions();
+      prevMoodRef.current = isRomantic;
+    }
+  }, [isRomantic]);
+
+  const progressPct = ((currentIndex + 1) / SLIDES.length) * 100;
 
   return (
     <main
       onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className={`relative flex h-[100dvh] w-full items-center justify-center overflow-hidden transition-colors duration-500 md:p-6 ${
-        isRomantic ? 'bg-[#0F050B]' : 'bg-[#050408]'
-      }`}
+      data-mood={isRomantic ? 'romantic' : 'default'}
+      className="glass-world relative flex h-[100dvh] w-full items-center justify-center overflow-hidden md:p-6"
     >
-      {/* Portrait Presentation Frame (Full screen on mobile, centered 9:16 stage on desktop) */}
-      <div className="relative h-full w-full overflow-hidden bg-[#09070C] md:h-[min(92dvh,860px)] md:w-auto md:aspect-[9/16] md:max-w-[440px] md:rounded-[14px] md:shadow-[0_32px_100px_rgba(0,0,0,0.85)]">
-        {/* Whisper-quiet floating top bar when unlocked */}
+      {/* Portrait Optical Glass Frame — Full-screen on mobile, floating 9:16 glass slab on desktop */}
+      <div
+        data-mood={isRomantic ? 'romantic' : 'default'}
+        className="glass-stage glass-stage-frame relative h-full w-full overflow-hidden md:h-[min(92dvh,860px)] md:w-auto md:aspect-[9/16] md:max-w-[430px] md:rounded-[34px]"
+      >
+        {/* Floating Optical Glass Top Pill Bar */}
         {unlocked && (
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 pt-4">
-            {/* Clean progress indicator: segmented for short decks, continuous rail for long decks */}
-            {SLIDES.length <= 14 ? (
-              <div className="pointer-events-auto flex min-w-0 flex-1 max-w-[240px] items-center gap-1">
-                {SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => goTo(idx)}
-                    aria-label={`Слайд ${idx + 1}`}
-                    className={`py-3 transition-all duration-300 ${
-                      idx === currentIndex ? 'flex-[2]' : 'flex-1'
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-30 px-4 pt-[max(14px,env(safe-area-inset-top))]">
+            <div
+              className={`pointer-events-auto flex items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-4 ${
+                isRomantic ? 'glass-pill-rose' : 'glass-pill'
+              }`}
+            >
+              {SLIDES.length <= 14 ? (
+                <div className="flex min-w-0 flex-1 items-center gap-1">
+                  {SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => goTo(idx)}
+                      aria-label={`Слайд ${idx + 1}`}
+                      className={`py-2.5 transition-[flex-grow] duration-250 ease-out ${
+                        idx === currentIndex ? 'flex-[2]' : 'flex-1'
+                      }`}
+                    >
+                      <span
+                        className={`block h-[3px] w-full rounded-full transition-colors duration-150 ease-out ${
+                          idx === currentIndex
+                            ? 'bg-gradient-to-r from-[#A855F7] to-[#F43F5E]'
+                            : idx < currentIndex
+                              ? 'bg-[#A855F7]/55'
+                              : 'bg-white/15'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-white/12">
+                    <motion.div
+                      className="h-full rounded-full bg-gradient-to-r from-[#7C2AE8] via-[#C026D3] to-[#F43F5E]"
+                      initial={false}
+                      animate={{ width: `${progressPct}%` }}
+                      transition={MOTION_SPRING_INDICATOR}
+                    />
+                  </div>
+                  <span
+                    className={`tabular-nums shrink-0 text-[11px] font-semibold tracking-[0.04em] ${
+                      isRomantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
                     }`}
                   >
-                    <span
-                      className={`block h-[2px] w-full transition-colors duration-300 ${
-                        idx === currentIndex
-                          ? 'bg-[#D4192C]'
-                          : idx < currentIndex
-                            ? 'bg-[#9E7AD4]'
-                            : 'bg-white/25'
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="flex min-w-0 flex-1 max-w-[220px] items-center gap-3">
-                <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/20">
-                  <div
-                    className={`h-full transition-all duration-300 ${
-                      isRomantic ? 'bg-[#E88CA5]' : 'bg-[#D4192C]'
-                    }`}
-                    style={{ width: `${((currentIndex + 1) / SLIDES.length) * 100}%` }}
-                  />
+                    {String(currentIndex + 1).padStart(2, '0')}/{SLIDES.length}
+                  </span>
                 </div>
-                <span
-                  className={`tabular-nums shrink-0 text-[11px] transition-colors ${
-                    isRomantic ? 'text-[#F2B8C6]' : 'text-[#B9A7D6]'
+              )}
+
+              <div className="flex shrink-0 items-center gap-1">
+                <AudioToggle romantic={isRomantic} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUnlocked(false);
+                    setCurrentIndex(0);
+                  }}
+                  aria-label="Заблокировать"
+                  className={`flex h-9 w-9 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} ${
+                    isRomantic
+                      ? 'text-[#E6C6D6] hover:bg-white/10 hover:text-[#FDF2F7]'
+                      : 'text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC]'
                   }`}
                 >
-                  {currentIndex + 1}/{SLIDES.length}
-                </span>
+                  <Lock className="h-4 w-4" strokeWidth={1.75} />
+                </button>
               </div>
-            )}
-
-            <div className="pointer-events-auto flex items-center gap-1.5">
-              <AudioToggle />
-              <button
-                type="button"
-                onClick={() => {
-                  setUnlocked(false);
-                  setCurrentIndex(0);
-                }}
-                aria-label="Заблокировать"
-                className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${
-                  isRomantic
-                    ? 'bg-[#1B0916]/70 text-[#FDF2F6] hover:bg-[#B8294D]'
-                    : 'bg-[#09070C]/55 text-[#F4EFF8]/85 hover:bg-[#1D1033]'
-                }`}
-              >
-                <Lock className="h-4 w-4" />
-              </button>
             </div>
           </header>
         )}
 
-        {/* Active Stage Content */}
+        {/* Active Stage Content — exact 8px page transition, 150ms asymmetric exit */}
         <AnimatePresence mode="wait" custom={direction}>
           {!unlocked ? (
             <LockScreen key="lock-screen" onUnlock={() => setUnlocked(true)} />
@@ -169,10 +210,31 @@ export const App: React.FC = () => {
             <motion.div
               key={activeSlide.id}
               custom={direction}
-              initial={{ opacity: 0, y: direction > 0 ? 32 : -32 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: direction > 0 ? -24 : 24 }}
-              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              initial={
+                reduce
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: direction > 0 ? 8 : -8, scale: 0.99 }
+              }
+              animate={
+                reduce
+                  ? { opacity: 1, transition: { duration: 0.15, ease: 'easeOut' } }
+                  : {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.25, ease: 'easeOut' },
+                    }
+              }
+              exit={
+                reduce
+                  ? { opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }
+                  : {
+                      opacity: 0,
+                      y: direction > 0 ? -8 : 8,
+                      scale: 0.99,
+                      transition: { duration: 0.15, ease: 'easeOut' },
+                    }
+              }
               className="h-full w-full"
             >
               <SlideView
@@ -186,68 +248,96 @@ export const App: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Minimal mobile prev/next corner taps (only after cover) */}
+        {/* Mobile Centered Bottom Floating Glass Pill Dock */}
         {unlocked && currentIndex > 0 && (
-          <div className="pointer-events-none absolute right-4 bottom-4 z-30 flex flex-col gap-1.5 md:hidden">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Назад"
-              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#09070C]/65 text-[#F4EFF8] backdrop-blur-sm"
+          <nav
+            aria-label="Навигация по слайдам"
+            className="pointer-events-none absolute inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-30 flex justify-center md:hidden"
+          >
+            <div
+              className={`pointer-events-auto inline-flex items-center gap-1 rounded-full p-1 ${
+                isRomantic ? 'glass-pill-rose' : 'glass-pill'
+              }`}
             >
-              <ChevronUp className="h-4 w-4" />
-            </button>
-            {currentIndex < SLIDES.length - 1 && (
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Предыдущий слайд"
+                className={`flex h-11 w-11 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} ${
+                  isRomantic
+                    ? 'text-[#FDF2F7] hover:bg-white/10'
+                    : 'text-[#F8F4FC] hover:bg-white/10'
+                }`}
+              >
+                <ChevronUp className="h-4 w-4" strokeWidth={2} />
+              </button>
+              <span
+                aria-hidden="true"
+                className="h-4 w-[1px] bg-white/14"
+              />
               <button
                 type="button"
                 onClick={goNext}
-                aria-label="Дальше"
-                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#09070C]/65 text-[#F4EFF8] backdrop-blur-sm"
+                disabled={currentIndex >= SLIDES.length - 1}
+                aria-label="Следующий слайд"
+                className={`flex h-11 w-11 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
+                  isRomantic
+                    ? 'text-[#FDF2F7] hover:bg-white/10'
+                    : 'text-[#F8F4FC] hover:bg-white/10'
+                }`}
               >
-                <ChevronDown className="h-4 w-4" />
+                <ChevronDown className="h-4 w-4" strokeWidth={2} />
               </button>
-            )}
-          </div>
+            </div>
+          </nav>
         )}
       </div>
 
-      {/* Desktop quiet side controls — zero text clutter */}
+      {/* Desktop Floating Glass Vertical Pill Navigator */}
       {unlocked && (
-        <div className="hidden md:flex md:flex-col md:items-center md:gap-2 md:pl-5">
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={currentIndex === 0}
-            aria-label="Предыдущий слайд"
-            className={`flex h-11 w-11 items-center justify-center rounded-full border text-[#F4EFF8] transition-colors disabled:opacity-20 ${
-              isRomantic
-                ? 'border-[rgba(242,184,198,0.28)] hover:border-[#B8294D] hover:bg-[#B8294D]'
-                : 'border-[rgba(158,122,212,0.2)] hover:border-[#D4192C] hover:bg-[#D4192C]'
+        <aside className="hidden md:ml-5 md:flex">
+          <div
+            className={`flex flex-col items-center gap-1.5 rounded-full p-1.5 ${
+              isRomantic ? 'glass-pill-rose' : 'glass-pill'
             }`}
           >
-            <ChevronUp className="h-4 w-4" />
-          </button>
-          <span
-            className={`tabular-nums py-1 text-[11px] transition-colors ${
-              isRomantic ? 'text-[#E4BAC9]' : 'text-[#8D7BA8]'
-            }`}
-          >
-            {currentIndex + 1}/{SLIDES.length}
-          </span>
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={currentIndex === SLIDES.length - 1}
-            aria-label="Следующий слайд"
-            className={`flex h-11 w-11 items-center justify-center rounded-full border text-[#F4EFF8] transition-colors disabled:opacity-20 ${
-              isRomantic
-                ? 'border-[rgba(242,184,198,0.28)] hover:border-[#B8294D] hover:bg-[#B8294D]'
-                : 'border-[rgba(158,122,212,0.2)] hover:border-[#D4192C] hover:bg-[#D4192C]'
-            }`}
-          >
-            <ChevronDown className="h-4 w-4" />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={goPrev}
+              disabled={currentIndex === 0}
+              aria-label="Предыдущий слайд"
+              className={`flex h-10 w-10 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
+                isRomantic
+                  ? 'text-[#FDF2F7] hover:bg-white/10'
+                  : 'text-[#F8F4FC] hover:bg-white/10'
+              }`}
+            >
+              <ChevronUp className="h-4 w-4" strokeWidth={2} />
+            </button>
+
+            <span
+              className={`tabular-nums px-1 py-0.5 text-[11px] font-semibold ${
+                isRomantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
+              }`}
+            >
+              {currentIndex + 1}/{SLIDES.length}
+            </span>
+
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={currentIndex === SLIDES.length - 1}
+              aria-label="Следующий слайд"
+              className={`flex h-10 w-10 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
+                isRomantic
+                  ? 'text-[#FDF2F7] hover:bg-white/10'
+                  : 'text-[#F8F4FC] hover:bg-white/10'
+              }`}
+            >
+              <ChevronDown className="h-4 w-4" strokeWidth={2} />
+            </button>
+          </div>
+        </aside>
       )}
     </main>
   );

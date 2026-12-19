@@ -1,17 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --obsidian: #09070c;
-  --velvet-dark: #130b20;
-  --velvet-plum: #1d1033;
-  --amethyst: #5c249e;
-  --amethyst-soft: #9e7ad4;
-  --crimson: #d4192c;
-  --crimson-dark: #9e1020;
-  --ivory: #f4eff8;
-  --ivory-muted: #a496b8;
+  /* Smoked Optical Glass — Black, Crimson Red & Deep Purple 3-Color Gradient */
+  --glass-studio: #060409;
+  --glass-stage: #09060e;
+  --glass-surface: rgba(20, 11, 30, 0.72);
+  --glass-surface-strong: rgba(24, 13, 36, 0.84);
+  --glass-surface-soft: rgba(18, 10, 26, 0.56);
+  --glass-well: #09050f;
 
-  --font-display: 'Unbounded', system-ui, sans-serif;
+  --glass-ink: #f8f4fc;
+  --glass-ink-secondary: #cfc3e0;
+  --glass-ink-muted: #b09ec8;
+
+  --glass-accent-red: #e11d48;
+  --glass-accent-red-bright: #ff4d6a;
+  --glass-accent-purple: #7c2ae8;
+  --glass-accent-purple-bright: #c084fc;
+  --glass-truth: #34d399;
+
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-hairline: rgba(255, 255, 255, 0.09);
+  --glass-ring: #ff4d6a;
+
+  /* Romantic Chapter — Deep Crimson, Wine-Purple & Obsidian Smoked Glass */
+  --rose-ink: #fdf2f7;
+  --rose-ink-secondary: #e6c6d6;
+  --rose-ink-muted: #c99fb5;
+  --rose-accent: #f43f6b;
+
+  --font-display: 'Manrope', 'Golos Text', system-ui, -apple-system, sans-serif;
   --font-romantic: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
 }
@@ -23,8 +41,8 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #050408;
-    color: var(--ivory);
+    background-color: var(--glass-studio);
+    color: var(--glass-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -33,18 +51,19 @@
   }
 
   ::selection {
-    background-color: var(--crimson);
+    background-color: #c81632;
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--crimson);
+    outline: 2px solid var(--glass-ring);
     outline-offset: 2px;
   }
 
   button {
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -60,32 +79,308 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Romantic chapter velvet wine-rose gradients */
-.romantic-surface {
-  background: linear-gradient(155deg, #250b1c 0%, #3d142b 46%, #180915 100%);
+/* -------------------------------------------------------------------------- */
+/* Studio Canvas & Portrait Stage — Black / Purple / Red 3-Color Gradient     */
+/* -------------------------------------------------------------------------- */
+
+.glass-world {
+  background:
+    radial-gradient(64% 52% at 16% 14%, rgba(124, 42, 232, 0.28) 0%, rgba(124, 42, 232, 0) 68%),
+    radial-gradient(58% 50% at 86% 82%, rgba(212, 25, 44, 0.28) 0%, rgba(212, 25, 44, 0) 70%),
+    linear-gradient(148deg, #050408 0%, #19092b 48%, #340819 84%, #060409 100%);
 }
 
-.romantic-surface-soft {
-  background: linear-gradient(168deg, #1b0916 0%, #2f1024 52%, #130712 100%);
+.glass-world[data-mood='romantic'] {
+  background:
+    radial-gradient(64% 52% at 18% 16%, rgba(147, 51, 234, 0.26) 0%, rgba(147, 51, 234, 0) 68%),
+    radial-gradient(60% 52% at 84% 78%, rgba(225, 29, 72, 0.34) 0%, rgba(225, 29, 72, 0) 72%),
+    linear-gradient(152deg, #07040a 0%, #24092d 46%, #450b21 84%, #09050c 100%);
 }
 
-.romantic-card {
-  background: linear-gradient(145deg, rgba(61, 20, 43, 0.72) 0%, rgba(24, 9, 21, 0.88) 100%);
+.glass-stage {
+  background:
+    radial-gradient(88% 54% at 14% 10%, rgba(147, 51, 234, 0.38) 0%, rgba(147, 51, 234, 0) 64%),
+    radial-gradient(84% 56% at 88% 86%, rgba(220, 24, 56, 0.38) 0%, rgba(220, 24, 56, 0) 66%),
+    radial-gradient(68% 46% at 84% 18%, rgba(185, 17, 43, 0.22) 0%, rgba(185, 17, 43, 0) 64%),
+    linear-gradient(156deg, #07050b 0%, #1c0a33 46%, #430a1e 82%, #0a060f 100%);
 }
 
-/* Tactile cylindrical depth for the 4 combination lock drums */
-.drum-cylinder {
+.glass-stage[data-mood='romantic'] {
+  background:
+    radial-gradient(88% 54% at 16% 12%, rgba(168, 56, 224, 0.34) 0%, rgba(168, 56, 224, 0) 64%),
+    radial-gradient(86% 58% at 86% 80%, rgba(235, 36, 82, 0.42) 0%, rgba(235, 36, 82, 0) 68%),
+    radial-gradient(68% 44% at 22% 84%, rgba(124, 42, 232, 0.24) 0%, rgba(124, 42, 232, 0) 66%),
+    linear-gradient(158deg, #08040b 0%, #270a32 45%, #520c26 84%, #0c050e 100%);
+}
+
+@media (min-width: 768px) {
+  .glass-stage-frame {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.16),
+      0 0 0 2px rgba(124, 42, 232, 0.14),
+      0 36px 96px -24px rgba(0, 0, 0, 0.86),
+      0 14px 36px -12px rgba(185, 17, 43, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Smoked Frosted Optical Glass Primitives                                    */
+/* -------------------------------------------------------------------------- */
+
+.glass-panel {
+  background: linear-gradient(
+    152deg,
+    rgba(28, 14, 44, 0.68) 0%,
+    rgba(13, 8, 22, 0.78) 52%,
+    rgba(42, 10, 24, 0.68) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 20px 44px -18px rgba(0, 0, 0, 0.72),
+    0 4px 14px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-panel-rose {
+  background: linear-gradient(
+    152deg,
+    rgba(42, 12, 34, 0.7) 0%,
+    rgba(16, 7, 18, 0.78) 52%,
+    rgba(56, 12, 30, 0.7) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 196, 218, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 20px 44px -18px rgba(0, 0, 0, 0.72),
+    0 4px 14px -4px rgba(120, 12, 46, 0.26),
+    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+}
+
+.glass-pill {
   background: linear-gradient(
     180deg,
-    #07040c 0%,
-    #180e29 28%,
-    #22133a 50%,
-    #180e29 72%,
-    #07040c 100%
+    rgba(26, 14, 40, 0.8) 0%,
+    rgba(14, 8, 22, 0.84) 100%
+  );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 12px 28px -10px rgba(0, 0, 0, 0.7),
+    0 2px 6px -1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.glass-pill-rose {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 12, 30, 0.82) 0%,
+    rgba(18, 7, 18, 0.86) 100%
+  );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 196, 218, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 12px 28px -10px rgba(0, 0, 0, 0.7),
+    0 2px 6px -1px rgba(120, 12, 46, 0.28),
+    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+}
+
+.glass-pane-echo {
+  background: linear-gradient(
+    145deg,
+    rgba(147, 51, 234, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(220, 24, 56, 0.12) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 16px 36px -18px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Tactile recessed dark obsidian hardware well (drums, sliders, inputs) */
+.glass-well {
+  background: linear-gradient(180deg, #06030a 0%, #0f0818 55%, #160a22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.glass-well-rose {
+  background: linear-gradient(180deg, #08030a 0%, #170716 55%, #22091c 100%);
+  border: 1px solid rgba(255, 196, 218, 0.11);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 196, 218, 0.1);
+}
+
+/* Optical smoked cylindrical crystal drum (Combination Lock + Excuse Wheel) */
+.glass-drum {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 4, 12, 0.96) 0%,
+    rgba(25, 12, 42, 0.94) 24%,
+    rgba(40, 15, 58, 0.96) 50%,
+    rgba(25, 12, 42, 0.94) 76%,
+    rgba(7, 4, 12, 0.96) 100%
   );
   box-shadow:
-    inset 0 18px 22px -8px rgba(0, 0, 0, 0.85),
-    inset 0 -18px 22px -8px rgba(0, 0, 0, 0.85);
+    inset 0 16px 20px -10px rgba(0, 0, 0, 0.88),
+    inset 0 -16px 20px -10px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Primary & Secondary Tactile Pill Buttons — Black / Purple / Red Gradient */
+.glass-btn-primary {
+  background: linear-gradient(135deg, #160922 0%, #6b1a99 46%, #c81632 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 28px -10px rgba(200, 22, 50, 0.45),
+    0 4px 12px -2px rgba(107, 26, 153, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-btn-rose {
+  background: linear-gradient(135deg, #1f081a 0%, #861957 46%, #cf1b44 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 214, 228, 0.26);
+  box-shadow:
+    0 14px 28px -10px rgba(207, 27, 68, 0.48),
+    0 4px 12px -2px rgba(134, 25, 87, 0.35),
+    inset 0 1px 0 rgba(255, 232, 240, 0.32);
+}
+
+.glass-btn-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  color: var(--glass-ink);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 8px 18px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@media (hover: hover) {
+  .glass-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #210e33 0%, #7c22b0 46%, #dc1e3c 100%);
+  }
+
+  .glass-btn-rose:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2b0b24 0%, #991f65 46%, #e02450 100%);
+  }
+
+  .glass-btn-soft:hover:not(:disabled) {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  }
+}
+
+/* Tactile circular smoked hardware dial (Lie Detector & Gift Seal) */
+.glass-dial-housing {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 16, 56, 0.84) 0%,
+    rgba(13, 8, 22, 0.88) 52%,
+    rgba(52, 10, 28, 0.84) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 26px 52px -18px rgba(0, 0, 0, 0.82),
+    0 8px 20px -8px rgba(185, 17, 43, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.2),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.55);
+}
+
+.glass-dial-core {
+  background: linear-gradient(
+    155deg,
+    rgba(28, 14, 44, 0.96) 0%,
+    rgba(11, 6, 18, 0.98) 58%,
+    rgba(36, 9, 24, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    inset 0 2px 2px rgba(255, 255, 255, 0.18);
+}
+
+/* Frosted smoked privacy glass shutter (Redacted slide) */
+.glass-shutter {
+  background: linear-gradient(
+    135deg,
+    rgba(107, 26, 153, 0.36) 0%,
+    rgba(16, 8, 26, 0.78) 50%,
+    rgba(200, 22, 50, 0.36) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 10px 22px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-shutter-rose {
+  background: linear-gradient(
+    135deg,
+    rgba(134, 25, 87, 0.42) 0%,
+    rgba(20, 7, 18, 0.8) 50%,
+    rgba(207, 27, 68, 0.4) 100%
+  );
+  border: 1px solid rgba(255, 196, 218, 0.2);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 10px 22px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+}
+
+/* Subtle live waveform loop for playing voice notes (opt-in under no-preference) */
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-bar-active {
+    transform-origin: center;
+    animation: wavePulse 0.9s linear infinite;
+  }
+}
+
+/* Clean hidden scrollbar inside overflow-y-auto mobile slides */
+.slide-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.slide-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

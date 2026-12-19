@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, Check, Copy } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, Check, Copy, Eye, Lock } from 'lucide-react';
 import type { PresentationSlide } from '../data/presentation';
 import { MediaSlot } from './MediaSlot';
 import {
@@ -12,10 +12,17 @@ import {
   RunawaySlide,
   VoicesSlide,
 } from './InteractiveSlides';
+import {
+  IconSwap,
+  MOTION_SPRING_INDICATOR,
+  MOTION_SPRING_SWAP,
+  PRESS_SCALE_CLASS,
+  useMeasure,
+} from './MotionPrimitives';
 import { playDrumTick, playUnlockClick } from '../utils/sound';
 
 const HOLD_DURATION_MS = 950;
-const RING_RADIUS = 114;
+const RING_RADIUS = 108;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 interface SlideViewProps {
@@ -39,6 +46,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [revealedSecrets, setRevealedSecrets] = useState<Record<number, boolean>>({});
 
+  const reduce = useReducedMotion();
+  const [reactionRef, reactionBounds] = useMeasure<HTMLDivElement>({ offsetSize: true });
   const rafRef = useRef<number | null>(null);
   const holdStartRef = useRef<number | null>(null);
 
@@ -103,171 +112,213 @@ export const SlideView: React.FC<SlideViewProps> = ({
 
   const isRomantic = slide.mood === 'romantic';
 
-  /* 01. COVER — Full-bleed portrait photo + sculptural 2-line title */
+  const stagedInitial = reduce ? { opacity: 0 } : { opacity: 0, y: 12, filter: 'blur(4px)' };
+  const stagedAnimate = (step: number) =>
+    reduce
+      ? { opacity: 1, transition: { duration: 0.15, ease: 'easeOut' as const } }
+      : {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          transition: { duration: 0.3, ease: 'easeOut' as const, delay: step * 0.1 },
+        };
+
+  /* 01. COVER — Staged 100ms hero entrance */
   if (slide.type === 'cover') {
     return (
-      <div className="relative h-full w-full bg-[#09070C]">
-        {slide.media && (
-          <MediaSlot asset={slide.media} kind="image" className="h-full w-full" />
-        )}
+      <div className="relative flex h-full w-full flex-col px-3.5 pt-[calc(max(14px,env(safe-area-inset-top))+58px)] pb-[max(16px,env(safe-area-inset-bottom))]">
+        <div className="glass-panel relative flex-1 overflow-hidden rounded-[28px] p-2">
+          {slide.media && (
+            <MediaSlot
+              asset={slide.media}
+              kind="image"
+              className="h-full w-full rounded-[20px]"
+            />
+          )}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#09070C] via-[#09070C]/70 to-transparent" />
-
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-8">
-          <h1 className="font-display whitespace-pre-line text-[34px] font-medium leading-[1.06] tracking-[-0.02em] text-[#F4EFF8]">
-            {slide.title}
-          </h1>
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Дальше"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#D4192C] text-white transition-transform hover:scale-105 active:scale-95"
-          >
-            <ArrowDown className="h-5 w-5" />
-          </button>
+          <div className="glass-panel absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 rounded-[22px] p-5">
+            <motion.h1
+              initial={stagedInitial}
+              animate={stagedAnimate(0)}
+              className="font-display text-balance whitespace-pre-line text-[31px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#F8F4FC]"
+            >
+              {slide.title}
+            </motion.h1>
+            <motion.button
+              type="button"
+              onClick={onNext}
+              aria-label="Дальше"
+              initial={stagedInitial}
+              animate={stagedAnimate(1)}
+              className={`glass-btn-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${PRESS_SCALE_CLASS}`}
+            >
+              <ArrowDown className="h-5 w-5" strokeWidth={2} />
+            </motion.button>
+          </div>
         </div>
       </div>
     );
   }
 
-  /* 02. PHOTO — Full-bleed vertical frame + single quiet caption */
+  /* 02. PHOTO — Optical glass framed vertical shot + floating frosted caption pill */
   if (slide.type === 'photo') {
     return (
-      <div
-        className={`relative h-full w-full ${isRomantic ? 'romantic-surface-soft' : 'bg-[#09070C]'}`}
-      >
-        {slide.media && (
-          <MediaSlot
-            asset={slide.media}
-            kind="image"
-            romantic={isRomantic}
-            className="h-full w-full"
-          />
-        )}
-        {isRomantic && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#1D0A17]/45 to-transparent" />
-        )}
-        {slide.caption && (
-          <>
-            <div
-              className={`pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t to-transparent ${
-                isRomantic ? 'from-[#1D0A17]/95 via-[#1D0A17]/55' : 'from-[#09070C]/90'
-              }`}
-            />
-            <p
-              className={
-                isRomantic
-                  ? 'font-romantic italic text-balance absolute bottom-8 left-6 right-6 text-[25px] font-normal leading-[1.22] text-[#FDF2F6]'
-                  : 'font-display text-balance absolute bottom-8 left-6 right-6 text-lg font-light leading-snug text-[#F4EFF8]'
-              }
-            >
-              {slide.caption}
-            </p>
-          </>
-        )}
-      </div>
-    );
-  }
-
-  /* 03. COLLAGE — Clean 2-frame vertical diptych */
-  if (slide.type === 'collage') {
-    return (
-      <div
-        className={`flex h-full w-full flex-col gap-2 p-2 pt-14 pb-16 ${
-          isRomantic ? 'romantic-surface-soft' : 'bg-[#09070C]'
-        }`}
-      >
-        <div className="flex-1 min-h-0">
+      <div className="relative flex h-full w-full flex-col px-3.5 pt-[calc(max(14px,env(safe-area-inset-top))+58px)] pb-[calc(max(16px,env(safe-area-inset-bottom))+64px)] md:pb-4">
+        <div
+          className={`${
+            isRomantic ? 'glass-panel-rose' : 'glass-panel'
+          } relative flex-1 overflow-hidden rounded-[28px] p-2`}
+        >
           {slide.media && (
             <MediaSlot
               asset={slide.media}
               kind="image"
               romantic={isRomantic}
-              className={`h-full w-full ${isRomantic ? 'rounded-[10px]' : 'rounded-[6px]'}`}
+              className="h-full w-full rounded-[20px]"
+            />
+          )}
+
+          {slide.caption && (
+            <div
+              className={`${
+                isRomantic ? 'glass-panel-rose' : 'glass-panel'
+              } absolute inset-x-4 bottom-4 rounded-[20px] px-4 py-3.5`}
+            >
+              <p
+                className={
+                  isRomantic
+                    ? 'font-romantic italic text-pretty text-[22px] font-medium leading-[1.24] text-[#FDF2F7]'
+                    : 'font-display text-pretty text-[16px] font-bold leading-[1.3] tracking-[-0.015em] text-[#F8F4FC]'
+                }
+              >
+                {slide.caption}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  /* 03. COLLAGE — Modular 2-panel bento glass diptych */
+  if (slide.type === 'collage') {
+    return (
+      <div className="flex h-full w-full flex-col gap-2.5 px-3.5 pt-[calc(max(14px,env(safe-area-inset-top))+58px)] pb-[calc(max(16px,env(safe-area-inset-bottom))+64px)] md:pb-4">
+        <div
+          className={`${
+            isRomantic ? 'glass-panel-rose' : 'glass-panel'
+          } min-h-0 flex-1 overflow-hidden rounded-[24px] p-1.5`}
+        >
+          {slide.media && (
+            <MediaSlot
+              asset={slide.media}
+              kind="image"
+              romantic={isRomantic}
+              compact
+              className="h-full w-full rounded-[18px]"
             />
           )}
         </div>
-        <div className="flex-1 min-h-0">
+
+        <div
+          className={`${
+            isRomantic ? 'glass-panel-rose' : 'glass-panel'
+          } min-h-0 flex-1 overflow-hidden rounded-[24px] p-1.5`}
+        >
           {slide.secondaryMedia && (
             <MediaSlot
               asset={slide.secondaryMedia}
               kind="image"
               romantic={isRomantic}
-              className={`h-full w-full ${isRomantic ? 'rounded-[10px]' : 'rounded-[6px]'}`}
+              compact
+              className="h-full w-full rounded-[18px]"
             />
           )}
         </div>
+
         {slide.caption && (
-          <p
-            className={
-              isRomantic
-                ? 'font-romantic italic px-3 pt-2 text-[20px] leading-snug text-[#F2B8C6]'
-                : 'px-3 pt-2 text-xs text-[#A496B8]'
-            }
+          <div
+            className={`${
+              isRomantic ? 'glass-pill-rose' : 'glass-pill'
+            } rounded-[18px] px-4 py-3`}
           >
-            {slide.caption}
-          </p>
+            <p
+              className={
+                isRomantic
+                  ? 'font-romantic italic text-pretty text-[19px] font-medium leading-[1.28] text-[#FDF2F7]'
+                  : 'text-pretty text-[13px] font-medium leading-[1.4] text-[#CFC3E0]'
+              }
+            >
+              {slide.caption}
+            </p>
+          </div>
         )}
       </div>
     );
   }
 
-  /* 04. VIDEO — Pure full-bleed 9:16 video */
+  /* 04. VIDEO — Framed optical glass vertical video player */
   if (slide.type === 'video') {
     return (
-      <div className="relative h-full w-full bg-[#09070C]">
-        {slide.media && (
-          <MediaSlot asset={slide.media} kind="video" className="h-full w-full" />
-        )}
+      <div className="flex h-full w-full flex-col px-3.5 pt-[calc(max(14px,env(safe-area-inset-top))+58px)] pb-[calc(max(16px,env(safe-area-inset-bottom))+64px)] md:pb-4">
+        <div className="glass-panel relative flex-1 overflow-hidden rounded-[28px] p-2">
+          {slide.media && (
+            <MediaSlot
+              asset={slide.media}
+              kind="video"
+              className="h-full w-full rounded-[20px]"
+            />
+          )}
+        </div>
       </div>
     );
   }
 
-  /* 05. DOSSIER — Deadpan brutal-honest spec sheet */
+  /* 05. DOSSIER — Precision Apple-glass hardware spec bento sheet */
   if (slide.type === 'dossier') {
     return (
-      <div className="flex h-full w-full flex-col justify-center bg-[#09070C] px-7 pt-16 pb-12">
+      <div className="slide-scroll flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
         {slide.title && (
-          <h2 className="font-display text-balance mb-8 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#F4EFF8]">
+          <h2 className="font-display text-balance mb-5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F8F4FC]">
             {slide.title}
           </h2>
         )}
-        <dl className="flex flex-col">
-          {slide.items?.map((item, idx) => (
-            <div
-              key={idx}
-              className="border-t border-[rgba(158,122,212,0.18)] py-4 last:border-b"
-            >
-              <dt className="text-[11px] font-medium tracking-[0.14em] text-[#A496B8] uppercase">
-                {item.label}
-              </dt>
-              <dd className="mt-1.5 text-[15px] leading-snug text-[#F4EFF8]">
-                {item.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="glass-pane-echo pointer-events-none absolute -top-2.5 right-3 left-3 bottom-3 rounded-[26px]"
+          />
+          <dl className="glass-panel relative z-10 flex flex-col divide-y divide-white/10 rounded-[24px] px-5 py-1.5">
+            {slide.items?.map((item, idx) => (
+              <div key={idx} className="py-4">
+                <dt className="text-[11px] font-semibold tracking-[0.08em] text-[#B09EC8] uppercase">
+                  {item.label}
+                </dt>
+                <dd className="text-pretty mt-1.5 text-[15px] font-medium leading-[1.42] text-[#F8F4FC]">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     );
   }
 
-  /* 06. POLL — Interactive quiz with mood-tailored tones & typography */
+  /* 06. POLL — Shared layoutId active pill + ResizeObserver measured-height reaction */
   if (slide.type === 'poll') {
     const activeReaction =
       selectedOption !== null ? slide.options?.[selectedOption]?.reaction : null;
 
     return (
-      <div
-        className={`flex h-full w-full flex-col justify-center px-7 pt-16 pb-12 ${
-          isRomantic ? 'romantic-surface' : 'bg-[#190D2B]'
-        }`}
-      >
+      <div className="slide-scroll flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
         {slide.title && (
           <h2
             className={
               isRomantic
-                ? 'font-romantic text-balance mb-7 text-[31px] font-medium leading-[1.16] text-[#FDF2F6]'
-                : 'font-display text-balance mb-7 text-[22px] font-light leading-[1.35] tracking-[-0.01em] text-[#F4EFF8]'
+                ? 'font-romantic text-balance mb-6 text-[34px] font-semibold leading-[1.1] text-[#FDF2F7]'
+                : 'font-display text-balance mb-6 text-[25px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#F8F4FC]'
             }
           >
             {slide.title}
@@ -286,76 +337,127 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   playDrumTick();
                   setSelectedOption(idx);
                 }}
-                className={`min-h-[52px] w-full rounded-[10px] border px-4 py-3 text-left text-sm leading-snug transition-colors ${
+                className={`relative flex min-h-[54px] w-full items-center justify-between gap-3 overflow-hidden rounded-[18px] px-4 py-3.5 text-left text-sm leading-[1.38] ${PRESS_SCALE_CLASS} ${
                   isRomantic
                     ? isSelected
-                      ? 'border-[#B8294D] bg-[#B8294D] font-medium text-white'
-                      : 'border-[rgba(242,184,198,0.26)] bg-[#160712]/55 text-[#FDF2F6] hover:border-[#E88CA5]'
+                      ? 'font-semibold text-white'
+                      : 'glass-panel-rose font-medium text-[#FDF2F7]'
                     : isSelected
-                      ? 'border-[#D4192C] bg-[#D4192C] font-medium text-white'
-                      : 'border-[rgba(158,122,212,0.26)] bg-[#09070C]/65 text-[#F4EFF8] hover:border-[#D4192C]'
+                      ? 'font-semibold text-white'
+                      : 'glass-panel font-medium text-[#F8F4FC]'
                 }`}
               >
-                {option.label}
+                {isSelected && (
+                  <motion.div
+                    layoutId={`poll-active-${slide.id}`}
+                    transition={MOTION_SPRING_INDICATOR}
+                    className={`pointer-events-none absolute inset-0 rounded-[18px] ${
+                      isRomantic ? 'glass-btn-rose' : 'glass-btn-primary'
+                    }`}
+                  />
+                )}
+                <span className="text-pretty relative z-10">{option.label}</span>
+                {isSelected && (
+                  <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                    <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
 
-        <div aria-live="polite" className="mt-7 min-h-[76px]">
-          {activeReaction && (
-            <motion.div
-              key={selectedOption}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <span
-                className={`mb-3 block h-0.5 w-8 ${isRomantic ? 'bg-[#E88CA5]' : 'bg-[#D4192C]'}`}
-                aria-hidden="true"
-              />
-              <p
-                className={
-                  isRomantic
-                    ? 'font-romantic italic text-[22px] leading-[1.32] text-[#FDF2F6]'
-                    : 'text-[15px] leading-relaxed text-[#F4EFF8]'
-                }
-              >
-                {activeReaction}
-              </p>
-            </motion.div>
-          )}
-        </div>
+        {/* Measured-height animated container for reaction callout */}
+        <motion.div
+          role="status"
+          aria-live="polite"
+          animate={{ height: activeReaction ? Math.max(84, reactionBounds.height) : 84 }}
+          transition={MOTION_SPRING_SWAP}
+          className="mt-5 overflow-hidden"
+        >
+          <div ref={reactionRef}>
+            <AnimatePresence mode="wait" initial={false}>
+              {activeReaction && (
+                <motion.div
+                  key={selectedOption}
+                  initial={
+                    reduce
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 12, scale: 0.98, filter: 'blur(4px)' }
+                  }
+                  animate={
+                    reduce
+                      ? { opacity: 1, transition: { duration: 0.15, ease: 'easeOut' } }
+                      : {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          filter: 'blur(0px)',
+                          transition: { duration: 0.3, ease: 'easeOut' },
+                        }
+                  }
+                  exit={
+                    reduce
+                      ? { opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }
+                      : {
+                          opacity: 0,
+                          y: -12,
+                          filter: 'blur(4px)',
+                          transition: { duration: 0.15, ease: 'easeOut' },
+                        }
+                  }
+                  className={`${
+                    isRomantic ? 'glass-panel-rose' : 'glass-panel'
+                  } rounded-[20px] p-4`}
+                >
+                  <span
+                    className="mb-2.5 block h-[3px] w-7 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+                    aria-hidden="true"
+                  />
+                  <p
+                    className={
+                      isRomantic
+                        ? 'font-romantic italic text-pretty text-[21px] font-medium leading-[1.32] text-[#FDF2F7]'
+                        : 'text-pretty text-[14px] font-medium leading-[1.48] text-[#F8F4FC]'
+                    }
+                  >
+                    {activeReaction}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </motion.div>
       </div>
     );
   }
 
-  /* 07. REDACTED — Tap reveal bars */
+  /* 07. REDACTED — Frosted etched-glass privacy shutters revealed on tap */
   if (slide.type === 'redacted') {
     return (
-      <div
-        className={`flex h-full w-full flex-col justify-center px-7 pt-16 pb-12 ${
-          isRomantic ? 'romantic-surface-soft' : 'bg-[#09070C]'
-        }`}
-      >
+      <div className="slide-scroll flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
         {slide.title && (
           <h2
             className={
               isRomantic
-                ? 'font-romantic text-balance mb-8 text-[33px] font-medium leading-[1.12] text-[#FDF2F6]'
-                : 'font-display text-balance mb-8 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#F4EFF8]'
+                ? 'font-romantic text-balance mb-6 text-[35px] font-semibold leading-[1.08] text-[#FDF2F7]'
+                : 'font-display text-balance mb-6 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]'
             }
           >
             {slide.title}
           </h2>
         )}
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {slide.redacted?.map((entry, idx) => {
             const isRevealed = Boolean(revealedSecrets[idx]);
             return (
-              <div key={idx} className="flex flex-col gap-2">
-                <span className={`text-xs ${isRomantic ? 'text-[#E4BAC9]' : 'text-[#A496B8]'}`}>
+              <div key={idx} className="flex flex-col gap-1.5">
+                <span
+                  className={`px-1 text-xs font-semibold ${
+                    isRomantic ? 'text-[#C99FB5]' : 'text-[#B09EC8]'
+                  }`}
+                >
                   {entry.prompt}
                 </span>
                 <button
@@ -365,29 +467,53 @@ export const SlideView: React.FC<SlideViewProps> = ({
                     playDrumTick();
                     setRevealedSecrets((prev) => ({ ...prev, [idx]: !prev[idx] }));
                   }}
-                  className={`min-h-[52px] w-full rounded-[10px] px-4 py-3 text-left transition-colors ${
+                  className={`relative min-h-[56px] w-full overflow-hidden rounded-[18px] px-4 py-3.5 text-left ${PRESS_SCALE_CLASS} ${
                     isRomantic
                       ? isRevealed
-                        ? 'romantic-card border border-[rgba(242,184,198,0.24)] font-romantic italic text-[21px] leading-snug text-[#FDF2F6]'
-                        : 'bg-[#B8294D] text-white hover:bg-[#CE345B]'
+                        ? 'glass-panel-rose font-romantic italic text-[21px] font-medium leading-[1.3] text-[#FDF2F7]'
+                        : 'glass-shutter-rose text-[#FDF2F7]'
                       : isRevealed
-                        ? 'bg-[#190D2B] text-[15px] leading-snug text-[#F4EFF8]'
-                        : 'bg-[#D4192C] text-white hover:bg-[#E82035]'
+                        ? 'glass-panel text-[15px] font-medium leading-[1.42] text-[#F8F4FC]'
+                        : 'glass-shutter text-[#F8F4FC]'
                   }`}
                 >
-                  {isRevealed ? (
-                    entry.secret
-                  ) : (
-                    <span
-                      className={
-                        isRomantic
-                          ? 'text-xs font-medium tracking-[0.12em] uppercase'
-                          : 'font-display text-[11px] font-medium tracking-[0.16em] uppercase'
-                      }
-                    >
-                      {isRomantic ? 'Нажми, чтобы открыть' : 'Засекречено · нажми'}
-                    </span>
-                  )}
+                  <AnimatePresence initial={false} mode="wait">
+                    {isRevealed ? (
+                      <motion.span
+                        key="open"
+                        initial={
+                          reduce ? { opacity: 0 } : { opacity: 0, y: 4, filter: 'blur(4px)' }
+                        }
+                        animate={
+                          reduce
+                            ? { opacity: 1 }
+                            : { opacity: 1, y: 0, filter: 'blur(0px)' }
+                        }
+                        exit={
+                          reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: 'blur(4px)' }
+                        }
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
+                        className="text-pretty block"
+                      >
+                        {entry.secret}
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="locked"
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
+                        className="flex items-center justify-between gap-3"
+                      >
+                        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.06em] uppercase">
+                          <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                          <span>{isRomantic ? 'Открыть признание' : 'Засекречено · нажми'}</span>
+                        </span>
+                        <Eye className="h-4 w-4 shrink-0 opacity-65" strokeWidth={1.75} />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </button>
               </div>
             );
@@ -419,135 +545,214 @@ export const SlideView: React.FC<SlideViewProps> = ({
   }
 
   if (slide.type === 'coupons' && slide.coupons) {
-    return <CouponsSlide title={slide.title} coupons={slide.coupons} romantic={isRomantic} />;
+    return (
+      <CouponsSlide
+        slideId={slide.id}
+        title={slide.title}
+        coupons={slide.coupons}
+        romantic={isRomantic}
+      />
+    );
   }
 
   if (slide.type === 'capsule' && slide.capsule) {
     return <CapsuleSlide title={slide.title} config={slide.capsule} romantic={isRomantic} />;
   }
 
-  /* 08. LETTER — Deep velvet space, poetic serif when romantic */
+  /* 08. LETTER — Layered frosted glass editorial plate */
   if (slide.type === 'letter') {
     const isIntro = slide.id === 'love-intro';
     return (
-      <div
-        className={`flex h-full w-full flex-col justify-center px-8 ${
-          isRomantic ? 'romantic-surface' : 'bg-[#190D2B]'
-        }`}
-      >
-        <span
-          className={`mb-8 block h-0.5 w-10 ${isRomantic ? 'bg-[#E88CA5]' : 'bg-[#D4192C]'}`}
-          aria-hidden="true"
-        />
-        <p
-          className={
-            isRomantic
-              ? `font-romantic text-balance text-[28px] font-normal leading-[1.34] text-[#FDF2F6] ${
-                  isIntro ? 'italic text-[30px]' : ''
-                }`
-              : 'font-display text-balance text-[21px] font-light leading-[1.48] tracking-[-0.01em] text-[#F4EFF8]'
-          }
-        >
-          {slide.title}
-        </p>
+      <div className="flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="glass-pane-echo pointer-events-none absolute -top-3 right-3 left-3 bottom-3 rounded-[30px]"
+          />
+          <div
+            className={`${
+              isRomantic ? 'glass-panel-rose' : 'glass-panel'
+            } relative z-10 rounded-[28px] p-7`}
+          >
+            <span
+              className="mb-6 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+              aria-hidden="true"
+            />
+            <p
+              className={
+                isRomantic
+                  ? `font-romantic text-pretty text-[27px] font-medium leading-[1.32] text-[#FDF2F7] ${
+                      isIntro ? 'italic text-[29px]' : ''
+                    }`
+                  : 'font-display text-pretty text-[20px] font-bold leading-[1.4] tracking-[-0.02em] text-[#F8F4FC]'
+              }
+            >
+              {slide.title}
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
 
-  /* 06. GIFT — Tactile Hold-to-Break Crimson Seal Reveal */
+  /* 09. GIFT — Circular Optical Hardware Seal + Staged Reveal */
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-[#09070C] px-7">
-      {!giftOpened ? (
-        <div className="relative flex h-[244px] w-[244px] items-center justify-center">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 244 244"
-            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+    <div className="flex h-full w-full flex-col items-center justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+64px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
+      <AnimatePresence initial={false} mode="wait">
+        {!giftOpened ? (
+          <motion.div
+            key="sealed-gift"
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }
+                : {
+                    opacity: 0,
+                    scale: 0.99,
+                    y: -12,
+                    filter: 'blur(4px)',
+                    transition: { duration: 0.15, ease: 'easeOut' },
+                  }
+            }
+            className="relative flex flex-col items-center"
           >
-            <circle
-              cx="122"
-              cy="122"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="rgba(158, 122, 212, 0.2)"
-              strokeWidth="2"
+            <div
+              aria-hidden="true"
+              className="glass-pane-echo pointer-events-none absolute -inset-4 rounded-full"
             />
-            <circle
-              cx="122"
-              cy="122"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="#F4EFF8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={RING_CIRCUMFERENCE * (1 - holdProgress)}
-            />
-          </svg>
 
-          <motion.button
-            type="button"
-            aria-label="Удерживайте, чтобы открыть подарок"
-            onPointerDown={(e) => {
-              if (e.button !== 0 && e.pointerType === 'mouse') return;
-              startHold();
-            }}
-            onPointerUp={cancelHold}
-            onPointerLeave={cancelHold}
-            onPointerCancel={cancelHold}
-            onContextMenu={(e) => e.preventDefault()}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                triggerReveal();
-              }
-            }}
-            animate={{ scale: isHolding ? 0.94 : 1 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex h-[212px] w-[212px] select-none flex-col items-center justify-center rounded-full bg-[#D4192C] text-white transition-colors hover:bg-[#E82035]"
+            <div className="glass-dial-housing relative flex h-[240px] w-[240px] items-center justify-center rounded-full">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 240 240"
+                className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+              >
+                <defs>
+                  <linearGradient id="gift-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#A855F7" />
+                    <stop offset="100%" stopColor="#F43F5E" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="120"
+                  cy="120"
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.12)"
+                  strokeWidth="3"
+                />
+                <circle
+                  cx="120"
+                  cy="120"
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke="url(#gift-ring-grad)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  strokeDashoffset={RING_CIRCUMFERENCE * (1 - holdProgress)}
+                />
+              </svg>
+
+              <motion.button
+                type="button"
+                aria-label="Удерживайте, чтобы открыть подарок"
+                onPointerDown={(e) => {
+                  if (e.button !== 0 && e.pointerType === 'mouse') return;
+                  startHold();
+                }}
+                onPointerUp={cancelHold}
+                onPointerLeave={cancelHold}
+                onPointerCancel={cancelHold}
+                onContextMenu={(e) => e.preventDefault()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    triggerReveal();
+                  }
+                }}
+                animate={{ scale: isHolding ? 0.96 : 1 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className={`relative flex h-[192px] w-[192px] select-none flex-col items-center justify-center gap-2 rounded-full transition-colors duration-150 ease-out ${
+                  isHolding ? 'glass-btn-primary text-white' : 'glass-dial-core text-[#F8F4FC]'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full transition-colors duration-150 ease-out ${
+                    isHolding ? 'bg-white' : 'bg-[#F43F5E]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="font-display text-sm font-extrabold tracking-[0.12em] uppercase">
+                  {isHolding ? 'Вскрываем' : 'Зажми'}
+                </span>
+              </motion.button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="opened-gift"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="relative w-full"
           >
-            <span className="font-display text-sm font-medium tracking-[0.16em] uppercase">
-              {isHolding ? 'Вскрываем' : 'Зажми'}
-            </span>
-          </motion.button>
-        </div>
-      ) : (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full rounded-[12px] bg-[#190D2B] p-7 text-center"
-        >
-          <h2 className="font-display text-2xl font-medium text-[#F4EFF8]">
-            {slide.giftReveal?.title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#B9A7D6]">
-            {slide.giftReveal?.details}
-          </p>
+            <div
+              aria-hidden="true"
+              className="glass-pane-echo pointer-events-none absolute -top-3 right-3 left-3 bottom-3 rounded-[30px]"
+            />
+            <div className="glass-panel relative z-10 w-full rounded-[28px] p-7 text-center">
+              <span
+                className="mx-auto mb-5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+                aria-hidden="true"
+              />
+              <motion.h2
+                initial={stagedInitial}
+                animate={stagedAnimate(0)}
+                className="font-display text-balance text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]"
+              >
+                {slide.giftReveal?.title}
+              </motion.h2>
+              <motion.p
+                initial={stagedInitial}
+                animate={stagedAnimate(1)}
+                className="text-pretty mt-3 text-[15px] leading-[1.5] text-[#CFC3E0]"
+              >
+                {slide.giftReveal?.details}
+              </motion.p>
 
-          {slide.giftReveal?.code && (
-            <button
-              type="button"
-              onClick={() => handleCopy(slide.giftReveal!.code!)}
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2.5 rounded-[8px] bg-[#09070C] px-5 py-2.5 text-xs tracking-[0.14em] text-[#F4EFF8] transition-colors hover:bg-[#D4192C]"
-            >
-              <span className="tabular-nums">{slide.giftReveal.code}</span>
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5 opacity-70" />}
-            </button>
-          )}
+              <motion.div initial={stagedInitial} animate={stagedAnimate(2)}>
+                {slide.giftReveal?.code && (
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(slide.giftReveal!.code!)}
+                    className={`glass-btn-primary relative mt-6 inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-bold tracking-[0.1em] ${PRESS_SCALE_CLASS}`}
+                  >
+                    <span className="tabular-nums">{slide.giftReveal.code}</span>
+                    <IconSwap activeKey={copied ? 'copied' : 'copy'}>
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 text-[#F8F4FC]" strokeWidth={2.25} />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 opacity-80" strokeWidth={1.75} />
+                      )}
+                    </IconSwap>
+                  </button>
+                )}
 
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={onRestart}
-              className="min-h-[40px] text-xs text-[#A496B8] transition-colors hover:text-[#F4EFF8]"
-            >
-              Сначала
-            </button>
-          </div>
-        </motion.div>
-      )}
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={onRestart}
+                    className={`glass-btn-soft min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                  >
+                    Сначала
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

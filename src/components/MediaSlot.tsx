@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Upload } from 'lucide-react';
 import type { MediaAsset } from '../data/presentation';
 import { SITE_CONFIG } from '../data/presentation';
+import { IconSwap, PRESS_SCALE_CLASS } from './MotionPrimitives';
 
 interface MediaSlotProps {
   asset: MediaAsset;
   kind: 'image' | 'video';
   className?: string;
   romantic?: boolean;
+  compact?: boolean;
 }
 
 export const MediaSlot: React.FC<MediaSlotProps> = ({
@@ -15,6 +17,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
   kind,
   className = '',
   romantic = false,
+  compact = false,
 }) => {
   const [localUrl, setLocalUrl] = useState<string | null>(null);
   const [hasError, setHasError] = useState(false);
@@ -61,7 +64,9 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden ${romantic ? 'romantic-surface-soft' : 'bg-[#130B20]'} ${className}`}
+      className={`relative overflow-hidden ${
+        romantic ? 'bg-[#120714]' : 'bg-[#0C0714]'
+      } ${className}`}
     >
       <input
         ref={fileInputRef}
@@ -79,7 +84,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
             alt={asset.alt}
             loading="lazy"
             onError={() => setHasError(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover outline outline-1 -outline-offset-1 outline-white/10"
           />
         ) : (
           <div className="relative h-full w-full">
@@ -95,47 +100,85 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
               onPause={() => setIsPlaying(false)}
               className="h-full w-full cursor-pointer object-cover"
             />
-            <div className="absolute right-4 bottom-20 flex items-center gap-2">
+            <div className="glass-pill absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full p-1.5">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#09070C]/75 text-[#F4EFF8] backdrop-blur-sm transition-colors hover:bg-[#D4192C]"
+                className={`glass-btn-primary relative flex h-10 w-10 items-center justify-center rounded-full text-white ${PRESS_SCALE_CLASS}`}
               >
-                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" />}
+                <IconSwap activeKey={isPlaying ? 'pause' : 'play'}>
+                  {isPlaying ? (
+                    <Pause className="h-4 w-4" strokeWidth={1.75} />
+                  ) : (
+                    <Play className="h-4 w-4 translate-x-0.5" strokeWidth={1.75} />
+                  )}
+                </IconSwap>
               </button>
               <button
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? 'Включить звук' : 'Выключить звук'}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#09070C]/75 text-[#F4EFF8] backdrop-blur-sm transition-colors hover:bg-[#5C249E]"
+                className={`relative flex h-10 w-10 items-center justify-center rounded-full text-[#F8F4FC] hover:bg-white/10 ${PRESS_SCALE_CLASS}`}
               >
-                {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                <IconSwap activeKey={isMuted ? 'muted' : 'unmuted'}>
+                  {isMuted ? (
+                    <VolumeX className="h-4 w-4" strokeWidth={1.75} />
+                  ) : (
+                    <Volume2 className="h-4 w-4" strokeWidth={1.75} />
+                  )}
+                </IconSwap>
               </button>
             </div>
           </div>
         )
       ) : (
-        /* Quiet darkroom / velvet placeholder — zero clutter */
         <div
-          className={`flex h-full w-full flex-col items-center justify-center gap-3 p-6 ${
-            romantic ? 'romantic-surface-soft' : 'bg-[#130B20]'
+          className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6 ${
+            romantic
+              ? 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(168,56,224,0.34),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(225,29,72,0.38),transparent_62%),linear-gradient(155deg,#0B0611_0%,#250A2E_52%,#420A21_100%)]'
+              : 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(124,42,232,0.38),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(212,25,44,0.36),transparent_62%),linear-gradient(155deg,#09060E_0%,#1C0A33_52%,#3A091B_100%)]'
           }`}
         >
-          <span className={`text-xs ${romantic ? 'text-[#E4BAC9]' : 'text-[#A496B8]'}`}>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none relative flex items-center justify-center ${
+              compact ? 'mb-3 h-24 w-28' : 'mb-5 h-36 w-40'
+            }`}
+          >
+            <div className="glass-pane-echo absolute h-full w-full -translate-x-3 -translate-y-2.5 rotate-[-5deg] rounded-[20px]" />
+            <div className="glass-pane-echo absolute h-full w-full translate-x-3 translate-y-2.5 rotate-[4deg] rounded-[20px]" />
+            <div
+              className={`${
+                romantic ? 'glass-panel-rose' : 'glass-panel'
+              } relative flex h-full w-full items-center justify-center rounded-[20px]`}
+            >
+              <div
+                className={`h-12 w-12 rounded-full ${
+                  romantic
+                    ? 'bg-[radial-gradient(circle_at_35%_35%,rgba(255,190,214,0.8),rgba(190,24,93,0.65)_55%,rgba(30,8,28,0.9))]'
+                    : 'bg-[radial-gradient(circle_at_35%_35%,rgba(216,180,254,0.75),rgba(200,22,50,0.6)_55%,rgba(18,8,30,0.9))]'
+                } shadow-[inset_0_1px_2px_rgba(255,255,255,0.45),0_10px_22px_-8px_rgba(0,0,0,0.75)]`}
+              />
+            </div>
+          </div>
+
+          <span
+            className={`tabular-nums text-xs font-medium tracking-[0.04em] ${
+              romantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
+            }`}
+          >
             {asset.slotLabel}
           </span>
+
           {SITE_CONFIG.previewMode && (
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className={`min-h-[40px] rounded-[6px] border px-4 py-2 text-xs transition-colors ${
-                romantic
-                  ? 'border-[rgba(242,184,198,0.34)] text-[#FDF2F6] hover:border-[#B8294D] hover:bg-[#B8294D]'
-                  : 'border-[rgba(158,122,212,0.3)] text-[#F4EFF8] hover:border-[#D4192C] hover:bg-[#D4192C]'
-              }`}
+              className={`glass-btn-soft mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-medium ${PRESS_SCALE_CLASS}`}
             >
-              {kind === 'image' ? 'Выбрать фото' : 'Выбрать видео'}
+              <Upload className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>{kind === 'image' ? 'Выбрать фото' : 'Выбрать видео'}</span>
             </button>
           )}
         </div>
@@ -145,11 +188,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className={`absolute right-3 bottom-3 rounded-[6px] px-3 py-1.5 text-[11px] backdrop-blur-sm transition-colors ${
-            romantic
-              ? 'bg-[#1B0916]/75 text-[#FDF2F6] hover:bg-[#B8294D]'
-              : 'bg-[#09070C]/70 text-[#F4EFF8] hover:bg-[#D4192C]'
-          }`}
+          className={`glass-pill absolute top-3 right-3 min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
         >
           Заменить
         </button>
