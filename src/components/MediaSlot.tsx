@@ -65,7 +65,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
   return (
     <div
       className={`relative overflow-hidden ${
-        romantic ? 'bg-[#120714]' : 'bg-[#0C0714]'
+        romantic ? 'bg-[#181111]' : 'bg-[#161312]'
       } ${className}`}
     >
       <input
@@ -105,7 +105,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'}
-                className={`glass-btn-primary relative flex h-10 w-10 items-center justify-center rounded-full text-white ${PRESS_SCALE_CLASS}`}
+                className={`glass-btn-primary relative flex h-10 w-10 items-center justify-center rounded-full ${PRESS_SCALE_CLASS}`}
               >
                 <IconSwap activeKey={isPlaying ? 'pause' : 'play'}>
                   {isPlaying ? (
@@ -119,7 +119,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? 'Включить звук' : 'Выключить звук'}
-                className={`relative flex h-10 w-10 items-center justify-center rounded-full text-[#F8F4FC] hover:bg-white/10 ${PRESS_SCALE_CLASS}`}
+                className={`relative flex h-10 w-10 items-center justify-center rounded-full text-[#E9E1DE] hover:bg-[#2D2928] ${PRESS_SCALE_CLASS}`}
               >
                 <IconSwap activeKey={isMuted ? 'muted' : 'unmuted'}>
                   {isMuted ? (
@@ -136,8 +136,8 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
         <div
           className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6 ${
             romantic
-              ? 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(168,56,224,0.34),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(225,29,72,0.38),transparent_62%),linear-gradient(155deg,#0B0611_0%,#250A2E_52%,#420A21_100%)]'
-              : 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(124,42,232,0.38),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(212,25,44,0.36),transparent_62%),linear-gradient(155deg,#09060E_0%,#1C0A33_52%,#3A091B_100%)]'
+              ? 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(255,180,161,0.2),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(140,68,66,0.28),transparent_62%),#161111]'
+              : 'bg-[radial-gradient(85%_70%_at_25%_22%,rgba(224,122,95,0.2),transparent_60%),radial-gradient(85%_70%_at_80%_78%,rgba(104,62,51,0.26),transparent_62%),#120F0E]'
           }`}
         >
           <div
@@ -154,20 +154,12 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
               } relative flex h-full w-full items-center justify-center rounded-[20px]`}
             >
               <div
-                className={`h-12 w-12 rounded-full ${
-                  romantic
-                    ? 'bg-[radial-gradient(circle_at_35%_35%,rgba(255,190,214,0.8),rgba(190,24,93,0.65)_55%,rgba(30,8,28,0.9))]'
-                    : 'bg-[radial-gradient(circle_at_35%_35%,rgba(216,180,254,0.75),rgba(200,22,50,0.6)_55%,rgba(18,8,30,0.9))]'
-                } shadow-[inset_0_1px_2px_rgba(255,255,255,0.45),0_10px_22px_-8px_rgba(0,0,0,0.75)]`}
+                className="h-12 w-12 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(255,219,210,0.85),rgba(224,122,95,0.58)_55%,rgba(28,23,21,0.9))] shadow-[inset_0_1px_2px_rgba(242,233,228,0.4),0_10px_22px_-8px_rgba(0,0,0,0.75)]"
               />
             </div>
           </div>
 
-          <span
-            className={`tabular-nums text-xs font-medium tracking-[0.04em] ${
-              romantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
-            }`}
-          >
+          <span className="font-mono-code tabular-nums text-xs font-medium tracking-[0.04em] text-[#DBC1BA]">
             {asset.slotLabel}
           </span>
 
@@ -188,7 +180,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className={`glass-pill absolute top-3 right-3 min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+          className={`glass-pill absolute top-3 right-3 min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#E9E1DE] ${PRESS_SCALE_CLASS}`}
         >
           Заменить
         </button>

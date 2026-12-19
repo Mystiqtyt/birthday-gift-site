@@ -68,7 +68,7 @@ export const RunawaySlide: React.FC<{
   return (
     <div className="flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
       {title && (
-        <h2 className="font-display text-balance mb-7 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]">
+        <h2 className="font-display text-balance mb-7 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]">
           {title}
         </h2>
       )}
@@ -96,7 +96,7 @@ export const RunawaySlide: React.FC<{
                 navigator.vibrate?.(25);
                 setAccepted(true);
               }}
-              className={`glass-btn-primary font-display min-h-[54px] w-full rounded-full px-5 text-xs font-bold tracking-[0.08em] uppercase ${PRESS_SCALE_CLASS}`}
+              className={`glass-btn-primary min-h-[54px] w-full rounded-full px-5 text-xs font-semibold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS}`}
             >
               {config.acceptLabel}
             </button>
@@ -110,7 +110,7 @@ export const RunawaySlide: React.FC<{
                 onClick={triggerDodge}
                 animate={reduce ? { x: 0, y: 0 } : { x: pos.x, y: pos.y }}
                 transition={MOTION_SPRING_SWAP}
-                className={`glass-btn-soft min-h-[46px] rounded-full px-5 text-sm font-semibold text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                className={`glass-btn-soft min-h-[46px] rounded-full px-5 text-sm font-semibold text-[#E9E1DE] ${PRESS_SCALE_CLASS}`}
               >
                 {declineText}
               </motion.button>
@@ -140,10 +140,10 @@ export const RunawaySlide: React.FC<{
             className="glass-panel rounded-[26px] p-6"
           >
             <span
-              className="mb-4 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+              className="mb-4 block h-[2px] w-10 rounded-full bg-[#5EDBC1]"
               aria-hidden="true"
             />
-            <p className="font-display text-pretty text-[19px] font-bold leading-[1.4] tracking-[-0.015em] text-[#F8F4FC]">
+            <p className="font-display text-pretty text-[21px] font-semibold leading-[1.38] text-[#F2E9E4]">
               {config.acceptedMessage}
             </p>
           </motion.div>
@@ -254,11 +254,11 @@ export const LieDetectorSlide: React.FC<{
   return (
     <div className="flex h-full w-full flex-col items-center justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] text-center md:pb-8">
       {title && (
-        <h2 className="font-display text-balance mb-3 text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F8F4FC]">
+        <h2 className="font-display text-balance mb-3 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]">
           {title}
         </h2>
       )}
-      <p className="text-pretty mb-8 max-w-[316px] text-[14px] font-medium leading-[1.5] text-[#CFC3E0]">
+      <p className="text-pretty mb-8 max-w-[316px] text-[14px] font-normal leading-[1.52] text-[#DBC1BA]">
         {config.prompt}
       </p>
 
@@ -283,6 +283,10 @@ export const LieDetectorSlide: React.FC<{
           >
             <div
               aria-hidden="true"
+              className="pointer-events-none absolute -inset-5 rounded-full bg-[#E07A5F]/15 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
               className="glass-pane-echo pointer-events-none absolute -inset-3 rounded-full"
             />
             <div className="glass-dial-housing relative flex h-[206px] w-[206px] items-center justify-center rounded-full">
@@ -293,8 +297,8 @@ export const LieDetectorSlide: React.FC<{
               >
                 <defs>
                   <linearGradient id="scan-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#A855F7" />
-                    <stop offset="100%" stopColor="#F43F5E" />
+                    <stop offset="0%" stopColor="#E07A5F" />
+                    <stop offset="100%" stopColor="#FFB4A1" />
                   </linearGradient>
                 </defs>
                 <circle
@@ -302,7 +306,7 @@ export const LieDetectorSlide: React.FC<{
                   cy="103"
                   r={SCAN_RADIUS}
                   fill="none"
-                  stroke="rgba(255, 255, 255, 0.12)"
+                  stroke="rgba(85, 66, 62, 0.45)"
                   strokeWidth="3"
                 />
                 <circle
@@ -340,17 +344,17 @@ export const LieDetectorSlide: React.FC<{
                 transition={{ duration: 0.15, ease: 'easeOut' }}
                 className={`relative flex h-[164px] w-[164px] select-none flex-col items-center justify-center gap-2.5 rounded-full transition-colors duration-150 ease-out ${
                   phase === 'scanning'
-                    ? 'glass-btn-primary text-white'
-                    : 'glass-dial-core text-[#F8F4FC]'
+                    ? 'glass-btn-primary'
+                    : 'glass-dial-core text-[#F2E9E4]'
                 }`}
               >
                 <Fingerprint
                   className={`h-10 w-10 transition-colors duration-150 ease-out ${
-                    phase === 'scanning' ? 'text-white' : 'text-[#F43F5E]'
+                    phase === 'scanning' ? 'text-[#5D1805]' : 'text-[#FFB4A1]'
                   }`}
                   strokeWidth={1.6}
                 />
-                <span className="font-display text-[11px] font-bold tracking-[0.08em] uppercase">
+                <span className="text-[11px] font-semibold tracking-[0.08em] uppercase">
                   {phase === 'scanning' ? config.scanningLabel : config.holdLabel}
                 </span>
               </motion.button>
@@ -381,8 +385,8 @@ export const LieDetectorSlide: React.FC<{
                 <span
                   className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${
                     isTruth
-                      ? 'bg-[#34D399]/15 text-[#34D399]'
-                      : 'bg-[#FF4D6A]/15 text-[#FF4D6A]'
+                      ? 'bg-[#5EDBC1]/15 text-[#5EDBC1]'
+                      : 'bg-[#93000A]/65 text-[#FFB4AB]'
                   }`}
                 >
                   {isTruth ? (
@@ -393,8 +397,8 @@ export const LieDetectorSlide: React.FC<{
                 </span>
               </div>
               <p
-                className={`font-display text-balance text-[24px] font-extrabold tracking-[-0.02em] ${
-                  isTruth ? 'text-[#34D399]' : 'text-[#FF4D6A]'
+                className={`font-display text-balance text-[25px] font-bold tracking-[-0.015em] ${
+                  isTruth ? 'text-[#5EDBC1]' : 'text-[#FFB4AB]'
                 }`}
               >
                 {config.verdict}
@@ -404,7 +408,7 @@ export const LieDetectorSlide: React.FC<{
             <motion.p
               initial={stagedInitial}
               animate={stagedAnimate(1)}
-              className="text-pretty mt-2.5 text-[14px] leading-[1.5] text-[#CFC3E0]"
+              className="text-pretty mt-2.5 text-[14px] leading-[1.52] text-[#DBC1BA]"
             >
               {config.subline}
             </motion.p>
@@ -416,7 +420,7 @@ export const LieDetectorSlide: React.FC<{
                   setPhase('idle');
                   setProgress(0);
                 }}
-                className={`glass-btn-soft mt-5 min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                className={`glass-btn-soft mt-5 min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#E9E1DE] ${PRESS_SCALE_CLASS}`}
               >
                 {config.retryLabel}
               </button>
@@ -499,7 +503,7 @@ export const ExcuseWheelSlide: React.FC<{
   return (
     <div className="flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
       {title && (
-        <h2 className="font-display text-balance mb-7 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]">
+        <h2 className="font-display text-balance mb-7 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]">
           {title}
         </h2>
       )}
@@ -513,20 +517,20 @@ export const ExcuseWheelSlide: React.FC<{
         <div className="glass-panel relative z-10 rounded-[26px] p-3">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
+            className="pointer-events-none absolute inset-x-2 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
           >
-            <span className="h-3 w-1 rounded-full bg-[#A855F7]" />
-            <span className="h-[1px] flex-1 bg-gradient-to-r from-[#A855F7]/50 via-[#F43F5E]/40 to-[#E11D48]/50" />
-            <span className="h-3 w-1 rounded-full bg-[#E11D48]" />
+            <span className="h-3 w-1 rounded-full bg-[#FFB4A1]" />
+            <span className="h-[1px] flex-1 bg-gradient-to-r from-[#FFB4A1]/60 via-[#E07A5F]/45 to-[#FFB4A1]/60" />
+            <span className="h-3 w-1 rounded-full bg-[#FFB4A1]" />
           </div>
 
           <div className="glass-well rounded-[18px] p-1.5">
             <div
               role="status"
               aria-live="polite"
-              className="glass-drum relative z-10 flex h-[204px] flex-col items-center justify-between overflow-hidden rounded-[14px] border border-white/12 px-5 py-5 text-center"
+              className="glass-drum relative z-10 flex h-[204px] flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#55423E]/40 px-5 py-5 text-center"
             >
-              <span className="line-clamp-1 text-xs font-medium text-[#9B89B5]">
+              <span className="line-clamp-1 text-xs font-medium text-[#A38B86]">
                 {prevExcuse}
               </span>
               {/* Exact 4px text swap */}
@@ -535,11 +539,11 @@ export const ExcuseWheelSlide: React.FC<{
                 initial={reduce ? { opacity: 0.45 } : { y: -4, opacity: 0.4 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="font-display text-balance text-[19px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[#F8F4FC]"
+                className="font-display text-balance text-[21px] font-semibold leading-[1.28] text-[#F2E9E4]"
               >
                 {currentExcuse}
               </motion.p>
-              <span className="line-clamp-1 text-xs font-medium text-[#9B89B5]">
+              <span className="line-clamp-1 text-xs font-medium text-[#A38B86]">
                 {nextExcuse}
               </span>
             </div>
@@ -551,7 +555,7 @@ export const ExcuseWheelSlide: React.FC<{
         type="button"
         onClick={spin}
         disabled={spinning}
-        className={`glass-btn-primary font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full text-xs font-bold tracking-[0.08em] uppercase ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-65`}
+        className={`glass-btn-primary inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full text-xs font-semibold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-65`}
       >
         <RotateCw
           className={`h-4 w-4 ${spinning ? 'motion-safe:animate-spin' : ''}`}
@@ -633,7 +637,7 @@ export const VoicesSlide: React.FC<{
   return (
     <div className="slide-scroll flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
       {title && (
-        <h2 className="font-display text-balance mb-6 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]">
+        <h2 className="font-display text-balance mb-6 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]">
           {title}
         </h2>
       )}
@@ -648,7 +652,7 @@ export const VoicesSlide: React.FC<{
             <div
               key={idx}
               className={`glass-panel flex items-center justify-between gap-3 rounded-[20px] px-3.5 py-3 transition-[border-color,box-shadow] duration-150 ease-out ${
-                isPlaying ? 'ring-2 ring-[#F43F5E]/45' : ''
+                isPlaying ? 'ring-2 ring-[#FFB4A1]/45' : ''
               }`}
             >
               <audio
@@ -681,8 +685,8 @@ export const VoicesSlide: React.FC<{
                 <span
                   className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-[scale,background-color,color] duration-150 ease-out group-active:scale-[0.96] ${
                     isPlaying
-                      ? 'glass-btn-primary text-white'
-                      : 'glass-well text-[#F8F4FC]'
+                      ? 'glass-btn-primary'
+                      : 'glass-well text-[#FFB4A1]'
                   }`}
                 >
                   <IconSwap activeKey={isPlaying ? 'pause' : 'play'}>
@@ -695,10 +699,10 @@ export const VoicesSlide: React.FC<{
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-[#F8F4FC]">
+                  <span className="block truncate text-sm font-semibold text-[#F2E9E4]">
                     {voice.name}
                   </span>
-                  <span className="block truncate text-xs font-medium text-[#B09EC8]">
+                  <span className="block truncate text-xs font-normal text-[#DBC1BA]">
                     {isMissing ? voice.slotLabel : voice.role}
                   </span>
                 </span>
@@ -713,8 +717,8 @@ export const VoicesSlide: React.FC<{
                       }}
                       className={`w-[2.5px] rounded-full transition-colors duration-150 ease-out ${
                         isPlaying
-                          ? 'voice-bar-active bg-gradient-to-t from-[#A855F7] to-[#F43F5E]'
-                          : 'bg-white/20'
+                          ? 'voice-bar-active bg-[#FFB4A1]'
+                          : 'bg-[#55423E]/70'
                       }`}
                     />
                   ))}
@@ -726,7 +730,7 @@ export const VoicesSlide: React.FC<{
                   type="button"
                   onClick={() => fileInputRefs.current[idx]?.click()}
                   aria-label={`Выбрать аудио для ${voice.name}`}
-                  className={`glass-btn-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#CFC3E0] hover:text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                  className={`glass-btn-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#DBC1BA] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS}`}
                 >
                   <Upload className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </button>
@@ -792,8 +796,8 @@ export const CounterSlide: React.FC<{
             <h2
               className={
                 romantic
-                  ? 'font-romantic italic mb-6 text-[26px] font-medium leading-[1.2] text-[#E6C6D6]'
-                  : 'font-display mb-6 text-[18px] font-bold leading-[1.2] text-[#CFC3E0]'
+                  ? 'font-romantic italic mb-6 text-[24px] font-medium leading-[1.22] text-[#DBC1BA]'
+                  : 'font-display mb-6 text-[20px] font-semibold leading-[1.22] text-[#DBC1BA]'
               }
             >
               {title}
@@ -801,22 +805,10 @@ export const CounterSlide: React.FC<{
           )}
 
           <div className="flex items-baseline gap-3">
-            <span
-              className={
-                romantic
-                  ? 'font-romantic tabular-nums text-[70px] font-semibold leading-none tracking-[-0.02em] text-[#FDF2F7]'
-                  : 'font-display tabular-nums text-[58px] font-extrabold leading-none tracking-[-0.035em] text-[#F8F4FC]'
-              }
-            >
+            <span className="font-display tabular-nums text-[64px] font-bold leading-none tracking-[-0.02em] text-[#F2E9E4]">
               {elapsed.days}
             </span>
-            <span
-              className={
-                romantic
-                  ? 'font-romantic italic text-[28px] font-medium text-[#E6C6D6]'
-                  : 'font-display text-xl font-bold text-[#B09EC8]'
-              }
-            >
+            <span className="font-romantic italic text-[26px] font-medium text-[#FFB4A1]">
               {pluralDays(elapsed.days)}
             </span>
           </div>
@@ -824,23 +816,23 @@ export const CounterSlide: React.FC<{
           <div className="mt-5">
             <span
               className={`${
-                romantic ? 'glass-well-rose text-[#FF6B8B]' : 'glass-well text-[#F8F4FC]'
-              } tabular-nums inline-flex items-center rounded-full px-4 py-1.5 text-base font-semibold tracking-[0.12em]`}
+                romantic ? 'glass-well-rose' : 'glass-well'
+              } font-mono-code tabular-nums inline-flex items-center rounded-full px-4 py-1.5 text-base font-medium tracking-[0.1em] text-[#FFB4A1]`}
             >
               {pad2(elapsed.hours)}:{pad2(elapsed.minutes)}:{pad2(elapsed.seconds)}
             </span>
           </div>
 
           <span
-            className="my-6 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+            className="my-6 block h-[2px] w-10 rounded-full bg-[#FFB4A1]"
             aria-hidden="true"
           />
 
           <p
             className={
               romantic
-                ? 'font-romantic italic text-pretty text-[23px] font-medium leading-[1.3] text-[#FDF2F7]'
-                : 'text-pretty text-sm font-medium leading-relaxed text-[#CFC3E0]'
+                ? 'font-romantic italic text-pretty text-[22px] font-medium leading-[1.34] text-[#F2E9E4]'
+                : 'text-pretty text-sm font-normal leading-relaxed text-[#DBC1BA]'
             }
           >
             {config.subtitle}
@@ -869,8 +861,8 @@ export const CouponsSlide: React.FC<{
         <h2
           className={
             romantic
-              ? 'font-romantic text-balance mb-5 text-[35px] font-semibold leading-[1.08] text-[#FDF2F7]'
-              : 'font-display text-balance mb-5 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]'
+              ? 'font-romantic italic text-balance mb-5 text-[31px] font-semibold leading-[1.12] text-[#F2E9E4]'
+              : 'font-display text-balance mb-5 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]'
           }
         >
           {title}
@@ -898,25 +890,19 @@ export const CouponsSlide: React.FC<{
                 <motion.div
                   layoutId={`coupon-ring-${slideId}`}
                   transition={MOTION_SPRING_INDICATOR}
-                  className="pointer-events-none absolute inset-0 rounded-[22px] border-2 border-[#F43F5E]/80"
+                  className="pointer-events-none absolute inset-0 rounded-[22px] border-2 border-[#FFB4A1]/80"
                 />
               )}
 
               <div className="relative z-10 flex items-center justify-between gap-3">
-                <span
-                  className={
-                    romantic
-                      ? 'font-romantic text-[22px] font-semibold leading-tight text-[#FDF2F7]'
-                      : 'font-display text-sm font-bold text-[#F8F4FC]'
-                  }
-                >
+                <span className="font-display text-[19px] font-semibold leading-tight text-[#F2E9E4]">
                   {coupon.title}
                 </span>
                 {isPicked && (
                   <motion.span
                     layoutId={`coupon-badge-${slideId}`}
                     transition={MOTION_SPRING_INDICATOR}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.06em] text-white uppercase ${
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.06em] uppercase ${
                       romantic ? 'glass-btn-rose' : 'glass-btn-primary'
                     }`}
                   >
@@ -925,18 +911,14 @@ export const CouponsSlide: React.FC<{
                   </motion.span>
                 )}
               </div>
-              <p
-                className={`text-pretty relative z-10 mt-1.5 text-[13px] leading-[1.45] ${
-                  romantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
-                }`}
-              >
+              <p className="text-pretty relative z-10 mt-1.5 text-[13px] leading-[1.48] text-[#DBC1BA]">
                 {coupon.description}
               </p>
               {isPicked && (
                 <span
                   className={`${
-                    romantic ? 'glass-well-rose text-[#FF6B8B]' : 'glass-well text-[#F8F4FC]'
-                  } tabular-nums relative z-10 mt-3 inline-flex rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.12em]`}
+                    romantic ? 'glass-well-rose' : 'glass-well'
+                  } font-mono-code tabular-nums relative z-10 mt-3 inline-flex rounded-full px-3 py-1 text-[11px] font-medium tracking-[0.1em] text-[#FFB4A1]`}
                 >
                   {coupon.code}
                 </span>
@@ -949,9 +931,7 @@ export const CouponsSlide: React.FC<{
       <p
         role="status"
         aria-live="polite"
-        className={`mt-4 min-h-[20px] px-1 text-xs font-medium ${
-          romantic ? 'text-[#C99FB5]' : 'text-[#B09EC8]'
-        }`}
+        className="mt-4 min-h-[20px] px-1 text-xs font-medium text-[#A38B86]"
       >
         {selected !== null
           ? 'Сделай скриншот — купон действует в любой день'
@@ -1028,8 +1008,8 @@ export const CapsuleSlide: React.FC<{
         <h2
           className={
             romantic
-              ? 'font-romantic text-balance mb-6 text-[35px] font-semibold leading-[1.08] text-[#FDF2F7]'
-              : 'font-display text-balance mb-6 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]'
+              ? 'font-romantic italic text-balance mb-6 text-[31px] font-semibold leading-[1.12] text-[#F2E9E4]'
+              : 'font-display text-balance mb-6 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]'
           }
         >
           {title}
@@ -1069,15 +1049,13 @@ export const CapsuleSlide: React.FC<{
               aria-label={title ?? 'Желание на год'}
               aria-invalid={emptyError}
               className={`${
-                romantic
-                  ? 'glass-well-rose text-[#FDF2F7] placeholder:text-[#C99FB5]'
-                  : 'glass-well text-[#F8F4FC] placeholder:text-[#B09EC8]'
-              } w-full resize-none rounded-[18px] p-4 text-base leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2`}
+                romantic ? 'glass-well-rose' : 'glass-well'
+              } w-full resize-none rounded-[18px] p-4 text-base leading-relaxed text-[#E9E1DE] placeholder:text-[#A38B86] focus-visible:outline-2 focus-visible:outline-offset-2`}
             />
 
             <div role="status" aria-live="polite" className="min-h-[18px] px-1">
               {emptyError && (
-                <p className="text-xs font-medium text-[#FF4D6A]">
+                <p className="text-xs font-medium text-[#FFB4AB]">
                   Сначала напиши хотя бы пару слов, чтобы запечатать капсулу.
                 </p>
               )}
@@ -1085,8 +1063,8 @@ export const CapsuleSlide: React.FC<{
 
             <button
               type="submit"
-              className={`min-h-[52px] w-full rounded-full text-xs font-bold tracking-[0.08em] uppercase ${PRESS_SCALE_CLASS} ${
-                romantic ? 'glass-btn-rose' : 'glass-btn-primary font-display'
+              className={`min-h-[52px] w-full rounded-full text-xs font-semibold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS} ${
+                romantic ? 'glass-btn-rose' : 'glass-btn-primary'
               }`}
             >
               {config.buttonLabel}
@@ -1112,7 +1090,7 @@ export const CapsuleSlide: React.FC<{
             } rounded-[26px] p-6`}
           >
             <span
-              className="mb-5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+              className="mb-5 block h-[2px] w-10 rounded-full bg-[#FFB4A1]"
               aria-hidden="true"
             />
             <motion.p
@@ -1120,30 +1098,24 @@ export const CapsuleSlide: React.FC<{
               animate={stagedAnimate(0)}
               className={
                 romantic
-                  ? 'font-romantic italic text-pretty text-[25px] font-medium leading-[1.34] text-[#FDF2F7]'
-                  : 'font-display text-pretty text-[18px] font-bold leading-relaxed text-[#F8F4FC]'
+                  ? 'font-romantic italic text-pretty text-[23px] font-medium leading-[1.36] text-[#F2E9E4]'
+                  : 'font-display text-pretty text-[20px] font-semibold leading-relaxed text-[#F2E9E4]'
               }
             >
               {text}
             </motion.p>
             <motion.div initial={stagedInitial} animate={stagedAnimate(1)}>
-              <div
-                className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-medium text-[#CFC3E0]"
-              >
+              <div className="mt-6 flex items-center justify-between border-t border-[#55423E]/35 pt-4 text-xs font-medium text-[#DBC1BA]">
                 <span>{config.sealedHeading}</span>
-                <span className="tabular-nums">{todayFormatted}</span>
+                <span className="font-mono-code tabular-nums">{todayFormatted}</span>
               </div>
-              <p
-                className={`mt-2.5 text-xs font-medium ${
-                  romantic ? 'text-[#FF6B8B]' : 'text-[#C084FC]'
-                }`}
-              >
+              <p className="mt-2.5 text-xs font-medium text-[#FFB4A1]">
                 {config.sealedNote}
               </p>
               <button
                 type="button"
                 onClick={() => setSealed(false)}
-                className={`glass-btn-soft mt-5 min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                className={`glass-btn-soft mt-5 min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#E9E1DE] ${PRESS_SCALE_CLASS}`}
               >
                 {config.rewriteLabel}
               </button>

@@ -140,7 +140,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
             <motion.h1
               initial={stagedInitial}
               animate={stagedAnimate(0)}
-              className="font-display text-balance whitespace-pre-line text-[31px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#F8F4FC]"
+              className="font-display text-balance whitespace-pre-line text-[33px] font-bold leading-[1.08] tracking-[-0.015em] text-[#F2E9E4]"
             >
               {slide.title}
             </motion.h1>
@@ -187,8 +187,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
               <p
                 className={
                   isRomantic
-                    ? 'font-romantic italic text-pretty text-[22px] font-medium leading-[1.24] text-[#FDF2F7]'
-                    : 'font-display text-pretty text-[16px] font-bold leading-[1.3] tracking-[-0.015em] text-[#F8F4FC]'
+                    ? 'font-romantic italic text-pretty text-[22px] font-medium leading-[1.24] text-[#F2E9E4]'
+                    : 'font-display text-pretty text-[19px] font-semibold leading-[1.28] text-[#F2E9E4]'
                 }
               >
                 {slide.caption}
@@ -245,8 +245,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
             <p
               className={
                 isRomantic
-                  ? 'font-romantic italic text-pretty text-[19px] font-medium leading-[1.28] text-[#FDF2F7]'
-                  : 'text-pretty text-[13px] font-medium leading-[1.4] text-[#CFC3E0]'
+                  ? 'font-romantic italic text-pretty text-[19px] font-medium leading-[1.28] text-[#F2E9E4]'
+                  : 'text-pretty text-[13px] font-medium leading-[1.45] text-[#DBC1BA]'
               }
             >
               {slide.caption}
@@ -279,7 +279,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
     return (
       <div className="slide-scroll flex h-full w-full flex-col justify-center px-5 pt-[calc(max(14px,env(safe-area-inset-top))+68px)] pb-[calc(max(20px,env(safe-area-inset-bottom))+68px)] md:pb-8">
         {slide.title && (
-          <h2 className="font-display text-balance mb-5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F8F4FC]">
+          <h2 className="font-display text-balance mb-5 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]">
             {slide.title}
           </h2>
         )}
@@ -287,15 +287,19 @@ export const SlideView: React.FC<SlideViewProps> = ({
         <div className="relative">
           <div
             aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 rounded-[30px] bg-[#E07A5F]/12 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
             className="glass-pane-echo pointer-events-none absolute -top-2.5 right-3 left-3 bottom-3 rounded-[26px]"
           />
-          <dl className="glass-panel relative z-10 flex flex-col divide-y divide-white/10 rounded-[24px] px-5 py-1.5">
+          <dl className="glass-panel relative z-10 flex flex-col divide-y divide-[#55423E]/35 rounded-[24px] px-5 py-1.5">
             {slide.items?.map((item, idx) => (
               <div key={idx} className="py-4">
-                <dt className="text-[11px] font-semibold tracking-[0.08em] text-[#B09EC8] uppercase">
+                <dt className="text-[11px] font-semibold tracking-[0.06em] text-[#FFB4A1] uppercase">
                   {item.label}
                 </dt>
-                <dd className="text-pretty mt-1.5 text-[15px] font-medium leading-[1.42] text-[#F8F4FC]">
+                <dd className="text-pretty mt-1.5 text-[15px] font-normal leading-[1.45] text-[#E9E1DE]">
                   {item.value}
                 </dd>
               </div>
@@ -317,8 +321,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
           <h2
             className={
               isRomantic
-                ? 'font-romantic text-balance mb-6 text-[34px] font-semibold leading-[1.1] text-[#FDF2F7]'
-                : 'font-display text-balance mb-6 text-[25px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#F8F4FC]'
+                ? 'font-romantic italic text-balance mb-6 text-[30px] font-semibold leading-[1.15] text-[#F2E9E4]'
+                : 'font-display text-balance mb-6 text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-[#F2E9E4]'
             }
           >
             {slide.title}
@@ -337,14 +341,14 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   playDrumTick();
                   setSelectedOption(idx);
                 }}
-                className={`relative flex min-h-[54px] w-full items-center justify-between gap-3 overflow-hidden rounded-[18px] px-4 py-3.5 text-left text-sm leading-[1.38] ${PRESS_SCALE_CLASS} ${
+                className={`relative flex min-h-[54px] w-full items-center justify-between gap-3 overflow-hidden rounded-[18px] px-4 py-3.5 text-left text-sm leading-[1.4] ${PRESS_SCALE_CLASS} ${
                   isRomantic
                     ? isSelected
-                      ? 'font-semibold text-white'
-                      : 'glass-panel-rose font-medium text-[#FDF2F7]'
+                      ? 'font-semibold text-[#4B261C]'
+                      : 'glass-panel-rose font-medium text-[#E9E1DE]'
                     : isSelected
-                      ? 'font-semibold text-white'
-                      : 'glass-panel font-medium text-[#F8F4FC]'
+                      ? 'font-semibold text-[#5D1805]'
+                      : 'glass-panel font-medium text-[#E9E1DE]'
                 }`}
               >
                 {isSelected && (
@@ -358,7 +362,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
                 )}
                 <span className="text-pretty relative z-10">{option.label}</span>
                 {isSelected && (
-                  <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                  <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5D1805]/15 text-[#5D1805]">
                     <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
                   </span>
                 )}
@@ -411,14 +415,14 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   } rounded-[20px] p-4`}
                 >
                   <span
-                    className="mb-2.5 block h-[3px] w-7 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+                    className="mb-2.5 block h-[2px] w-8 rounded-full bg-[#FFB4A1]"
                     aria-hidden="true"
                   />
                   <p
                     className={
                       isRomantic
-                        ? 'font-romantic italic text-pretty text-[21px] font-medium leading-[1.32] text-[#FDF2F7]'
-                        : 'text-pretty text-[14px] font-medium leading-[1.48] text-[#F8F4FC]'
+                        ? 'font-romantic italic text-pretty text-[20px] font-medium leading-[1.35] text-[#F2E9E4]'
+                        : 'text-pretty text-[14px] font-normal leading-[1.52] text-[#DBC1BA]'
                     }
                   >
                     {activeReaction}
@@ -440,8 +444,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
           <h2
             className={
               isRomantic
-                ? 'font-romantic text-balance mb-6 text-[35px] font-semibold leading-[1.08] text-[#FDF2F7]'
-                : 'font-display text-balance mb-6 text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]'
+                ? 'font-romantic italic text-balance mb-6 text-[31px] font-semibold leading-[1.12] text-[#F2E9E4]'
+                : 'font-display text-balance mb-6 text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]'
             }
           >
             {slide.title}
@@ -453,11 +457,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
             const isRevealed = Boolean(revealedSecrets[idx]);
             return (
               <div key={idx} className="flex flex-col gap-1.5">
-                <span
-                  className={`px-1 text-xs font-semibold ${
-                    isRomantic ? 'text-[#C99FB5]' : 'text-[#B09EC8]'
-                  }`}
-                >
+                <span className="px-1 text-xs font-medium tracking-[0.04em] text-[#DBC1BA]">
                   {entry.prompt}
                 </span>
                 <button
@@ -470,11 +470,11 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   className={`relative min-h-[56px] w-full overflow-hidden rounded-[18px] px-4 py-3.5 text-left ${PRESS_SCALE_CLASS} ${
                     isRomantic
                       ? isRevealed
-                        ? 'glass-panel-rose font-romantic italic text-[21px] font-medium leading-[1.3] text-[#FDF2F7]'
-                        : 'glass-shutter-rose text-[#FDF2F7]'
+                        ? 'glass-panel-rose font-romantic italic text-[20px] font-medium leading-[1.32] text-[#F2E9E4]'
+                        : 'glass-shutter-rose text-[#FFB4A1]'
                       : isRevealed
-                        ? 'glass-panel text-[15px] font-medium leading-[1.42] text-[#F8F4FC]'
-                        : 'glass-shutter text-[#F8F4FC]'
+                        ? 'glass-panel text-[15px] font-normal leading-[1.45] text-[#E9E1DE]'
+                        : 'glass-shutter text-[#FFB4A1]'
                   }`}
                 >
                   <AnimatePresence initial={false} mode="wait">
@@ -567,6 +567,10 @@ export const SlideView: React.FC<SlideViewProps> = ({
         <div className="relative">
           <div
             aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 rounded-[32px] bg-[#E07A5F]/14 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
             className="glass-pane-echo pointer-events-none absolute -top-3 right-3 left-3 bottom-3 rounded-[30px]"
           />
           <div
@@ -575,16 +579,16 @@ export const SlideView: React.FC<SlideViewProps> = ({
             } relative z-10 rounded-[28px] p-7`}
           >
             <span
-              className="mb-6 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+              className="mb-6 block h-[2px] w-10 rounded-full bg-[#FFB4A1]"
               aria-hidden="true"
             />
             <p
               className={
                 isRomantic
-                  ? `font-romantic text-pretty text-[27px] font-medium leading-[1.32] text-[#FDF2F7] ${
-                      isIntro ? 'italic text-[29px]' : ''
+                  ? `font-romantic text-pretty text-[24px] font-medium leading-[1.38] text-[#F2E9E4] ${
+                      isIntro ? 'italic text-[26px]' : ''
                     }`
-                  : 'font-display text-pretty text-[20px] font-bold leading-[1.4] tracking-[-0.02em] text-[#F8F4FC]'
+                  : 'font-display text-pretty text-[22px] font-semibold leading-[1.42] text-[#F2E9E4]'
               }
             >
               {slide.title}
@@ -617,6 +621,10 @@ export const SlideView: React.FC<SlideViewProps> = ({
           >
             <div
               aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-full bg-[#E07A5F]/15 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
               className="glass-pane-echo pointer-events-none absolute -inset-4 rounded-full"
             />
 
@@ -628,8 +636,8 @@ export const SlideView: React.FC<SlideViewProps> = ({
               >
                 <defs>
                   <linearGradient id="gift-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#A855F7" />
-                    <stop offset="100%" stopColor="#F43F5E" />
+                    <stop offset="0%" stopColor="#E07A5F" />
+                    <stop offset="100%" stopColor="#FFB4A1" />
                   </linearGradient>
                 </defs>
                 <circle
@@ -637,7 +645,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   cy="120"
                   r={RING_RADIUS}
                   fill="none"
-                  stroke="rgba(255, 255, 255, 0.12)"
+                  stroke="rgba(85, 66, 62, 0.45)"
                   strokeWidth="3"
                 />
                 <circle
@@ -674,16 +682,16 @@ export const SlideView: React.FC<SlideViewProps> = ({
                 animate={{ scale: isHolding ? 0.96 : 1 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
                 className={`relative flex h-[192px] w-[192px] select-none flex-col items-center justify-center gap-2 rounded-full transition-colors duration-150 ease-out ${
-                  isHolding ? 'glass-btn-primary text-white' : 'glass-dial-core text-[#F8F4FC]'
+                  isHolding ? 'glass-btn-primary' : 'glass-dial-core text-[#F2E9E4]'
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full transition-colors duration-150 ease-out ${
-                    isHolding ? 'bg-white' : 'bg-[#F43F5E]'
+                    isHolding ? 'bg-[#5D1805]' : 'bg-[#FFB4A1]'
                   }`}
                   aria-hidden="true"
                 />
-                <span className="font-display text-sm font-extrabold tracking-[0.12em] uppercase">
+                <span className="text-sm font-semibold tracking-[0.1em] uppercase">
                   {isHolding ? 'Вскрываем' : 'Зажми'}
                 </span>
               </motion.button>
@@ -699,24 +707,28 @@ export const SlideView: React.FC<SlideViewProps> = ({
           >
             <div
               aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-[32px] bg-[#E07A5F]/15 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
               className="glass-pane-echo pointer-events-none absolute -top-3 right-3 left-3 bottom-3 rounded-[30px]"
             />
             <div className="glass-panel relative z-10 w-full rounded-[28px] p-7 text-center">
               <span
-                className="mx-auto mb-5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#A855F7] to-[#F43F5E]"
+                className="mx-auto mb-5 block h-[2px] w-10 rounded-full bg-[#FFB4A1]"
                 aria-hidden="true"
               />
               <motion.h2
                 initial={stagedInitial}
                 animate={stagedAnimate(0)}
-                className="font-display text-balance text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#F8F4FC]"
+                className="font-display text-balance text-[28px] font-bold leading-[1.12] tracking-[-0.015em] text-[#F2E9E4]"
               >
                 {slide.giftReveal?.title}
               </motion.h2>
               <motion.p
                 initial={stagedInitial}
                 animate={stagedAnimate(1)}
-                className="text-pretty mt-3 text-[15px] leading-[1.5] text-[#CFC3E0]"
+                className="text-pretty mt-3 text-[15px] leading-[1.52] text-[#DBC1BA]"
               >
                 {slide.giftReveal?.details}
               </motion.p>
@@ -726,12 +738,12 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopy(slide.giftReveal!.code!)}
-                    className={`glass-btn-primary relative mt-6 inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-bold tracking-[0.1em] ${PRESS_SCALE_CLASS}`}
+                    className={`glass-btn-primary relative mt-6 inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold tracking-[0.08em] ${PRESS_SCALE_CLASS}`}
                   >
-                    <span className="tabular-nums">{slide.giftReveal.code}</span>
+                    <span className="font-mono-code tabular-nums">{slide.giftReveal.code}</span>
                     <IconSwap activeKey={copied ? 'copied' : 'copy'}>
                       {copied ? (
-                        <Check className="h-3.5 w-3.5 text-[#F8F4FC]" strokeWidth={2.25} />
+                        <Check className="h-3.5 w-3.5 text-[#5D1805]" strokeWidth={2.25} />
                       ) : (
                         <Copy className="h-3.5 w-3.5 opacity-80" strokeWidth={1.75} />
                       )}
@@ -743,7 +755,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
                   <button
                     type="button"
                     onClick={onRestart}
-                    className={`glass-btn-soft min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                    className={`glass-btn-soft min-h-[42px] rounded-full px-5 text-xs font-semibold text-[#E9E1DE] ${PRESS_SCALE_CLASS}`}
                   >
                     Сначала
                   </button>

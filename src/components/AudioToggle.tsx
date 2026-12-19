@@ -43,11 +43,9 @@ export const AudioToggle: React.FC<AudioToggleProps> = ({ romantic = false }) =>
         className={`relative flex h-9 w-9 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-40 ${
           playing
             ? romantic
-              ? 'glass-btn-rose text-white'
-              : 'glass-btn-primary text-white'
-            : romantic
-              ? 'text-[#E6C6D6] hover:bg-white/10 hover:text-[#FDF2F7]'
-              : 'text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC]'
+              ? 'glass-btn-rose'
+              : 'glass-btn-primary'
+            : 'text-[#DBC1BA] hover:bg-[#2D2928] hover:text-[#F2E9E4]'
         }`}
       >
         <IconSwap activeKey={playing ? 'on' : 'off'}>

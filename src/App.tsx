@@ -151,10 +151,10 @@ export const App: React.FC = () => {
                       <span
                         className={`block h-[3px] w-full rounded-full transition-colors duration-150 ease-out ${
                           idx === currentIndex
-                            ? 'bg-gradient-to-r from-[#A855F7] to-[#F43F5E]'
+                            ? 'bg-[#FFB4A1]'
                             : idx < currentIndex
-                              ? 'bg-[#A855F7]/55'
-                              : 'bg-white/15'
+                              ? 'bg-[#E07A5F]/65'
+                              : 'bg-[#55423E]/50'
                         }`}
                       />
                     </button>
@@ -162,18 +162,16 @@ export const App: React.FC = () => {
                 </div>
               ) : (
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-white/12">
+                  <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-[#55423E]/45">
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-[#7C2AE8] via-[#C026D3] to-[#F43F5E]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#E07A5F] to-[#FFB4A1]"
                       initial={false}
                       animate={{ width: `${progressPct}%` }}
                       transition={MOTION_SPRING_INDICATOR}
                     />
                   </div>
                   <span
-                    className={`tabular-nums shrink-0 text-[11px] font-semibold tracking-[0.04em] ${
-                      isRomantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
-                    }`}
+                    className="font-mono-code tabular-nums shrink-0 text-[11px] font-medium tracking-[0.04em] text-[#DBC1BA]"
                   >
                     {String(currentIndex + 1).padStart(2, '0')}/{SLIDES.length}
                   </span>
@@ -189,11 +187,7 @@ export const App: React.FC = () => {
                     setCurrentIndex(0);
                   }}
                   aria-label="Заблокировать"
-                  className={`flex h-9 w-9 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} ${
-                    isRomantic
-                      ? 'text-[#E6C6D6] hover:bg-white/10 hover:text-[#FDF2F7]'
-                      : 'text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC]'
-                  }`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-[#DBC1BA] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS}`}
                 >
                   <Lock className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -263,28 +257,17 @@ export const App: React.FC = () => {
                 type="button"
                 onClick={goPrev}
                 aria-label="Предыдущий слайд"
-                className={`flex h-11 w-11 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} ${
-                  isRomantic
-                    ? 'text-[#FDF2F7] hover:bg-white/10'
-                    : 'text-[#F8F4FC] hover:bg-white/10'
-                }`}
+                className={`flex h-11 w-11 items-center justify-center rounded-full text-[#E9E1DE] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS}`}
               >
                 <ChevronUp className="h-4 w-4" strokeWidth={2} />
               </button>
-              <span
-                aria-hidden="true"
-                className="h-4 w-[1px] bg-white/14"
-              />
+              <span aria-hidden="true" className="h-4 w-[1px] bg-[#55423E]/55" />
               <button
                 type="button"
                 onClick={goNext}
                 disabled={currentIndex >= SLIDES.length - 1}
                 aria-label="Следующий слайд"
-                className={`flex h-11 w-11 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
-                  isRomantic
-                    ? 'text-[#FDF2F7] hover:bg-white/10'
-                    : 'text-[#F8F4FC] hover:bg-white/10'
-                }`}
+                className={`flex h-11 w-11 items-center justify-center rounded-full text-[#E9E1DE] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25`}
               >
                 <ChevronDown className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -306,20 +289,12 @@ export const App: React.FC = () => {
               onClick={goPrev}
               disabled={currentIndex === 0}
               aria-label="Предыдущий слайд"
-              className={`flex h-10 w-10 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
-                isRomantic
-                  ? 'text-[#FDF2F7] hover:bg-white/10'
-                  : 'text-[#F8F4FC] hover:bg-white/10'
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-[#E9E1DE] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25`}
             >
               <ChevronUp className="h-4 w-4" strokeWidth={2} />
             </button>
 
-            <span
-              className={`tabular-nums px-1 py-0.5 text-[11px] font-semibold ${
-                isRomantic ? 'text-[#E6C6D6]' : 'text-[#CFC3E0]'
-              }`}
-            >
+            <span className="font-mono-code tabular-nums px-1 py-0.5 text-[11px] font-medium text-[#DBC1BA]">
               {currentIndex + 1}/{SLIDES.length}
             </span>
 
@@ -328,11 +303,7 @@ export const App: React.FC = () => {
               onClick={goNext}
               disabled={currentIndex === SLIDES.length - 1}
               aria-label="Следующий слайд"
-              className={`flex h-10 w-10 items-center justify-center rounded-full ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25 ${
-                isRomantic
-                  ? 'text-[#FDF2F7] hover:bg-white/10'
-                  : 'text-[#F8F4FC] hover:bg-white/10'
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-[#E9E1DE] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS} disabled:cursor-not-allowed disabled:opacity-25`}
             >
               <ChevronDown className="h-4 w-4" strokeWidth={2} />
             </button>

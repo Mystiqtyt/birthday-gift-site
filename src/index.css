@@ -1,37 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  /* Smoked Optical Glass — Black, Crimson Red & Deep Purple 3-Color Gradient */
-  --glass-studio: #060409;
-  --glass-stage: #09060e;
-  --glass-surface: rgba(20, 11, 30, 0.72);
-  --glass-surface-strong: rgba(24, 13, 36, 0.84);
-  --glass-surface-soft: rgba(18, 10, 26, 0.56);
-  --glass-well: #09050f;
+  /* Stitch Warm Obsidian & Terracotta Editorial Glass Tokens */
+  --st-primary: #ffb4a1;
+  --st-on-primary: #5d1805;
+  --st-primary-container: #e07a5f;
+  --st-on-primary-container: #3c0800;
 
-  --glass-ink: #f8f4fc;
-  --glass-ink-secondary: #cfc3e0;
-  --glass-ink-muted: #b09ec8;
+  --st-secondary: #f4b9a9;
+  --st-on-secondary: #4b261c;
+  --st-secondary-container: #683e33;
+  --st-on-secondary-container: #ffdbd2;
 
-  --glass-accent-red: #e11d48;
-  --glass-accent-red-bright: #ff4d6a;
-  --glass-accent-purple: #7c2ae8;
-  --glass-accent-purple-bright: #c084fc;
-  --glass-truth: #34d399;
+  --st-tertiary: #5edbc1;
+  --st-on-tertiary: #00382f;
+  --st-tertiary-container: #19a992;
 
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-hairline: rgba(255, 255, 255, 0.09);
-  --glass-ring: #ff4d6a;
+  --st-error: #ffb4ab;
+  --st-on-error: #690005;
+  --st-error-container: #93000a;
 
-  /* Romantic Chapter — Deep Crimson, Wine-Purple & Obsidian Smoked Glass */
-  --rose-ink: #fdf2f7;
-  --rose-ink-secondary: #e6c6d6;
-  --rose-ink-muted: #c99fb5;
-  --rose-accent: #f43f6b;
+  --st-background: #120f0e;
+  --st-surface: #161312;
+  --st-surface-dim: #120f0e;
+  --st-surface-bright: #3c3837;
+  --st-surface-lowest: #100e0d;
+  --st-surface-low: #1c1715;
+  --st-surface-container: #221f1e;
+  --st-surface-high: #2d2928;
+  --st-surface-highest: #383433;
 
-  --font-display: 'Manrope', 'Golos Text', system-ui, -apple-system, sans-serif;
-  --font-romantic: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --st-on-surface: #e9e1de;
+  --st-on-surface-variant: #dbc1ba;
+  --st-outline: #a38b86;
+  --st-outline-variant: #55423e;
+  --st-cream-accent: #f2e9e4;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-romantic: 'Playfair Display', Georgia, serif;
+  --font-body: 'Raleway', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 @layer base {
@@ -41,8 +49,8 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: var(--glass-studio);
-    color: var(--glass-ink);
+    background-color: var(--st-background);
+    color: var(--st-on-surface);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -51,12 +59,12 @@
   }
 
   ::selection {
-    background-color: #c81632;
-    color: #ffffff;
+    background-color: var(--st-primary);
+    color: var(--st-on-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--glass-ring);
+    outline: 2px solid var(--st-primary);
     outline-offset: 2px;
   }
 
@@ -75,286 +83,221 @@
   font-family: var(--font-romantic);
 }
 
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Studio Canvas & Portrait Stage — Black / Purple / Red 3-Color Gradient     */
+/* Warm Architectural Obsidian Canvas & 9:16 Portrait Stage                   */
 /* -------------------------------------------------------------------------- */
 
 .glass-world {
   background:
-    radial-gradient(64% 52% at 16% 14%, rgba(124, 42, 232, 0.28) 0%, rgba(124, 42, 232, 0) 68%),
-    radial-gradient(58% 50% at 86% 82%, rgba(212, 25, 44, 0.28) 0%, rgba(212, 25, 44, 0) 70%),
-    linear-gradient(148deg, #050408 0%, #19092b 48%, #340819 84%, #060409 100%);
+    radial-gradient(52% 44% at 88% 8%, rgba(224, 122, 95, 0.16) 0%, rgba(224, 122, 95, 0) 68%),
+    radial-gradient(48% 44% at 12% 58%, rgba(104, 62, 51, 0.22) 0%, rgba(104, 62, 51, 0) 70%),
+    #100e0d;
 }
 
 .glass-world[data-mood='romantic'] {
   background:
-    radial-gradient(64% 52% at 18% 16%, rgba(147, 51, 234, 0.26) 0%, rgba(147, 51, 234, 0) 68%),
-    radial-gradient(60% 52% at 84% 78%, rgba(225, 29, 72, 0.34) 0%, rgba(225, 29, 72, 0) 72%),
-    linear-gradient(152deg, #07040a 0%, #24092d 46%, #450b21 84%, #09050c 100%);
+    radial-gradient(54% 46% at 86% 10%, rgba(224, 122, 95, 0.22) 0%, rgba(224, 122, 95, 0) 70%),
+    radial-gradient(52% 48% at 14% 66%, rgba(140, 68, 66, 0.24) 0%, rgba(140, 68, 66, 0) 72%),
+    #130d0d;
 }
 
 .glass-stage {
   background:
-    radial-gradient(88% 54% at 14% 10%, rgba(147, 51, 234, 0.38) 0%, rgba(147, 51, 234, 0) 64%),
-    radial-gradient(84% 56% at 88% 86%, rgba(220, 24, 56, 0.38) 0%, rgba(220, 24, 56, 0) 66%),
-    radial-gradient(68% 46% at 84% 18%, rgba(185, 17, 43, 0.22) 0%, rgba(185, 17, 43, 0) 64%),
-    linear-gradient(156deg, #07050b 0%, #1c0a33 46%, #430a1e 82%, #0a060f 100%);
+    radial-gradient(76% 42% at 92% 4%, rgba(224, 122, 95, 0.22) 0%, rgba(224, 122, 95, 0) 65%),
+    radial-gradient(74% 46% at 4% 52%, rgba(104, 62, 51, 0.26) 0%, rgba(104, 62, 51, 0) 68%),
+    #120f0e;
 }
 
 .glass-stage[data-mood='romantic'] {
   background:
-    radial-gradient(88% 54% at 16% 12%, rgba(168, 56, 224, 0.34) 0%, rgba(168, 56, 224, 0) 64%),
-    radial-gradient(86% 58% at 86% 80%, rgba(235, 36, 82, 0.42) 0%, rgba(235, 36, 82, 0) 68%),
-    radial-gradient(68% 44% at 22% 84%, rgba(124, 42, 232, 0.24) 0%, rgba(124, 42, 232, 0) 66%),
-    linear-gradient(158deg, #08040b 0%, #270a32 45%, #520c26 84%, #0c050e 100%);
+    radial-gradient(78% 44% at 90% 6%, rgba(255, 180, 161, 0.2) 0%, rgba(255, 180, 161, 0) 66%),
+    radial-gradient(76% 48% at 8% 58%, rgba(154, 74, 72, 0.26) 0%, rgba(154, 74, 72, 0) 70%),
+    #150f0f;
 }
 
 @media (min-width: 768px) {
   .glass-stage-frame {
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.16),
-      0 0 0 2px rgba(124, 42, 232, 0.14),
-      0 36px 96px -24px rgba(0, 0, 0, 0.86),
-      0 14px 36px -12px rgba(185, 17, 43, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      0 0 0 1px rgba(85, 66, 62, 0.55),
+      0 36px 96px -24px rgba(0, 0, 0, 0.85),
+      0 12px 32px -12px rgba(224, 122, 95, 0.14),
+      inset 0 1px 0 rgba(242, 233, 228, 0.08);
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* Smoked Frosted Optical Glass Primitives                                    */
+/* Stitch Warm Smoked Glass Surfaces                                          */
 /* -------------------------------------------------------------------------- */
 
 .glass-panel {
-  background: linear-gradient(
-    152deg,
-    rgba(28, 14, 44, 0.68) 0%,
-    rgba(13, 8, 22, 0.78) 52%,
-    rgba(42, 10, 24, 0.68) 100%
-  );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(28, 23, 21, 0.8);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(85, 66, 62, 0.5);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 20px 44px -18px rgba(0, 0, 0, 0.72),
-    0 4px 14px -4px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 20px 44px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(242, 233, 228, 0.07);
 }
 
 .glass-panel-rose {
-  background: linear-gradient(
-    152deg,
-    rgba(42, 12, 34, 0.7) 0%,
-    rgba(16, 7, 18, 0.78) 52%,
-    rgba(56, 12, 30, 0.7) 100%
-  );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 196, 218, 0.18);
+  background: rgba(33, 24, 23, 0.82);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 180, 161, 0.24);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 20px 44px -18px rgba(0, 0, 0, 0.72),
-    0 4px 14px -4px rgba(120, 12, 46, 0.26),
-    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+    0 20px 44px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 180, 161, 0.12);
 }
 
 .glass-pill {
-  background: linear-gradient(
-    180deg,
-    rgba(26, 14, 40, 0.8) 0%,
-    rgba(14, 8, 22, 0.84) 100%
-  );
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(28, 23, 21, 0.76);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(85, 66, 62, 0.5);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 12px 28px -10px rgba(0, 0, 0, 0.7),
-    0 2px 6px -1px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 12px 28px -14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(242, 233, 228, 0.07);
 }
 
 .glass-pill-rose {
-  background: linear-gradient(
-    180deg,
-    rgba(40, 12, 30, 0.82) 0%,
-    rgba(18, 7, 18, 0.86) 100%
-  );
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(255, 196, 218, 0.18);
+  background: rgba(34, 24, 23, 0.8);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 180, 161, 0.24);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 12px 28px -10px rgba(0, 0, 0, 0.7),
-    0 2px 6px -1px rgba(120, 12, 46, 0.28),
-    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+    0 12px 28px -14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 180, 161, 0.12);
 }
 
 .glass-pane-echo {
-  background: linear-gradient(
-    145deg,
-    rgba(147, 51, 234, 0.12) 0%,
-    rgba(255, 255, 255, 0.04) 50%,
-    rgba(220, 24, 56, 0.12) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 16px 36px -18px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(28, 23, 21, 0.4);
+  border: 1px solid rgba(85, 66, 62, 0.3);
 }
 
-/* Tactile recessed dark obsidian hardware well (drums, sliders, inputs) */
+/* Recessed warm obsidian well */
 .glass-well {
-  background: linear-gradient(180deg, #06030a 0%, #0f0818 55%, #160a22 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 3px 10px rgba(0, 0, 0, 0.72),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+  background: rgba(18, 15, 14, 0.82);
+  border: 1px solid rgba(85, 66, 62, 0.34);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .glass-well-rose {
-  background: linear-gradient(180deg, #08030a 0%, #170716 55%, #22091c 100%);
-  border: 1px solid rgba(255, 196, 218, 0.11);
-  box-shadow:
-    inset 0 3px 10px rgba(0, 0, 0, 0.72),
-    inset 0 -1px 0 rgba(255, 196, 218, 0.1);
+  background: rgba(20, 14, 14, 0.84);
+  border: 1px solid rgba(255, 180, 161, 0.2);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
-/* Optical smoked cylindrical crystal drum (Combination Lock + Excuse Wheel) */
+/* Exact Stitch .glass-drum-surface */
 .glass-drum {
   background: linear-gradient(
     180deg,
-    rgba(7, 4, 12, 0.96) 0%,
-    rgba(25, 12, 42, 0.94) 24%,
-    rgba(40, 15, 58, 0.96) 50%,
-    rgba(25, 12, 42, 0.94) 76%,
-    rgba(7, 4, 12, 0.96) 100%
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(28, 23, 21, 0.88) 50%,
+    rgba(255, 255, 255, 0.03) 100%
   );
   box-shadow:
-    inset 0 16px 20px -10px rgba(0, 0, 0, 0.88),
-    inset 0 -16px 20px -10px rgba(0, 0, 0, 0.88),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 2px 6px rgba(0, 0, 0, 0.45);
+    inset 0 14px 18px -10px rgba(0, 0, 0, 0.65),
+    inset 0 -14px 18px -10px rgba(0, 0, 0, 0.65);
 }
 
-/* Primary & Secondary Tactile Pill Buttons — Black / Purple / Red Gradient */
+/* Stitch Primary Terracotta-Peach Pill CTA (#FFB4A1 / #5D1805) */
 .glass-btn-primary {
-  background: linear-gradient(135deg, #160922 0%, #6b1a99 46%, #c81632 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: #ffb4a1;
+  color: #5d1805;
+  border: 1px solid rgba(255, 219, 210, 0.45);
   box-shadow:
-    0 14px 28px -10px rgba(200, 22, 50, 0.45),
-    0 4px 12px -2px rgba(107, 26, 153, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 12px 24px -12px rgba(224, 122, 95, 0.42),
+    inset 0 1px 0 rgba(255, 240, 235, 0.5);
 }
 
 .glass-btn-rose {
-  background: linear-gradient(135deg, #1f081a 0%, #861957 46%, #cf1b44 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 214, 228, 0.26);
+  background-color: #f4b9a9;
+  color: #4b261c;
+  border: 1px solid rgba(255, 219, 210, 0.5);
   box-shadow:
-    0 14px 28px -10px rgba(207, 27, 68, 0.48),
-    0 4px 12px -2px rgba(134, 25, 87, 0.35),
-    inset 0 1px 0 rgba(255, 232, 240, 0.32);
+    0 12px 24px -12px rgba(224, 122, 95, 0.44),
+    inset 0 1px 0 rgba(255, 240, 235, 0.55);
 }
 
 .glass-btn-soft {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
-  color: var(--glass-ink);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(34, 31, 30, 0.86);
+  color: #e9e1de;
+  border: 1px solid rgba(85, 66, 62, 0.55);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 8px 18px -8px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 8px 18px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(242, 233, 228, 0.06);
 }
 
 @media (hover: hover) {
   .glass-btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #210e33 0%, #7c22b0 46%, #dc1e3c 100%);
+    background-color: #f4b9a9;
   }
 
   .glass-btn-rose:hover:not(:disabled) {
-    background: linear-gradient(135deg, #2b0b24 0%, #991f65 46%, #e02450 100%);
+    background-color: #ffb4a1;
   }
 
   .glass-btn-soft:hover:not(:disabled) {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.08) 100%
-    );
+    background-color: #2d2928;
   }
 }
 
-/* Tactile circular smoked hardware dial (Lie Detector & Gift Seal) */
+/* Tactile circular warm obsidian glass dial (Lie Detector & Gift Seal) */
 .glass-dial-housing {
-  background: linear-gradient(
-    145deg,
-    rgba(36, 16, 56, 0.84) 0%,
-    rgba(13, 8, 22, 0.88) 52%,
-    rgba(52, 10, 28, 0.84) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(28, 23, 21, 0.84);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(85, 66, 62, 0.55);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.5),
-    0 26px 52px -18px rgba(0, 0, 0, 0.82),
-    0 8px 20px -8px rgba(185, 17, 43, 0.28),
-    inset 0 2px 3px rgba(255, 255, 255, 0.2),
-    inset 0 -10px 20px rgba(0, 0, 0, 0.55);
+    0 24px 48px -20px rgba(0, 0, 0, 0.78),
+    0 8px 20px -10px rgba(224, 122, 95, 0.18),
+    inset 0 1px 0 rgba(242, 233, 228, 0.08);
 }
 
 .glass-dial-core {
-  background: linear-gradient(
-    155deg,
-    rgba(28, 14, 44, 0.96) 0%,
-    rgba(11, 6, 18, 0.98) 58%,
-    rgba(36, 9, 24, 0.96) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(160deg, #221f1e 0%, #161312 100%);
+  border: 1px solid rgba(85, 66, 62, 0.55);
   box-shadow:
-    0 12px 26px -10px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    inset 0 2px 2px rgba(255, 255, 255, 0.18);
+    0 10px 24px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(242, 233, 228, 0.09);
 }
 
-/* Frosted smoked privacy glass shutter (Redacted slide) */
+/* Warm frosted privacy shutter (Redacted slide) */
 .glass-shutter {
   background: linear-gradient(
     135deg,
-    rgba(107, 26, 153, 0.36) 0%,
-    rgba(16, 8, 26, 0.78) 50%,
-    rgba(200, 22, 50, 0.36) 100%
+    rgba(104, 62, 51, 0.42) 0%,
+    rgba(28, 23, 21, 0.86) 55%,
+    rgba(224, 122, 95, 0.24) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 180, 161, 0.26);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.4),
     0 10px 22px -12px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    inset 0 1px 0 rgba(255, 219, 210, 0.12);
 }
 
 .glass-shutter-rose {
   background: linear-gradient(
     135deg,
-    rgba(134, 25, 87, 0.42) 0%,
-    rgba(20, 7, 18, 0.8) 50%,
-    rgba(207, 27, 68, 0.4) 100%
+    rgba(124, 66, 60, 0.45) 0%,
+    rgba(30, 21, 20, 0.86) 55%,
+    rgba(255, 180, 161, 0.24) 100%
   );
-  border: 1px solid rgba(255, 196, 218, 0.2);
+  border: 1px solid rgba(255, 180, 161, 0.3);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.4),
     0 10px 22px -12px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 222, 234, 0.22);
+    inset 0 1px 0 rgba(255, 219, 210, 0.14);
 }
 
-/* Subtle live waveform loop for playing voice notes (opt-in under no-preference) */
+/* Live waveform loop for playing voice notes (opt-in under no-preference) */
 @keyframes wavePulse {
   0%,
   100% {

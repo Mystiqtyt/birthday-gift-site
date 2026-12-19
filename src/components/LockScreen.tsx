@@ -80,8 +80,8 @@ const CombinationDrum: React.FC<DrumProps> = ({
       }}
       className={`glass-drum relative flex h-[208px] select-none flex-col items-center justify-between overflow-hidden rounded-[16px] border transition-colors duration-150 ease-out ${
         isFocused
-          ? 'border-[#F43F5E]/65 ring-2 ring-[#A855F7]/25'
-          : 'border-white/12'
+          ? 'border-[#FFB4A1]/70 ring-2 ring-[#FFB4A1]/25'
+          : 'border-[#55423E]/40'
       }`}
     >
       {/* Top clickable digit (-1) */}
@@ -94,7 +94,7 @@ const CombinationDrum: React.FC<DrumProps> = ({
           onFocus();
           onStep(-1);
         }}
-        className="font-display tabular-nums flex h-[62px] w-full items-center justify-center text-[19px] font-medium text-[#9B89B5] transition-colors duration-150 ease-out hover:text-[#F8F4FC]"
+        className="tabular-nums flex h-[62px] w-full items-center justify-center text-[17px] font-medium text-[#A38B86] transition-colors duration-150 ease-out hover:text-[#E9E1DE]"
       >
         {prevVal}
       </button>
@@ -105,7 +105,7 @@ const CombinationDrum: React.FC<DrumProps> = ({
         initial={reduce ? { opacity: 0.4 } : { y: -4, opacity: 0.35 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
-        className="font-display tabular-nums pointer-events-none text-[40px] font-extrabold leading-none tracking-[-0.03em] text-[#F8F4FC]"
+        className="font-display tabular-nums pointer-events-none text-[40px] font-bold leading-none tracking-[-0.02em] text-[#F2E9E4]"
       >
         {value}
       </motion.span>
@@ -120,7 +120,7 @@ const CombinationDrum: React.FC<DrumProps> = ({
           onFocus();
           onStep(1);
         }}
-        className="font-display tabular-nums flex h-[62px] w-full items-center justify-center text-[19px] font-medium text-[#9B89B5] transition-colors duration-150 ease-out hover:text-[#F8F4FC]"
+        className="tabular-nums flex h-[62px] w-full items-center justify-center text-[17px] font-medium text-[#A38B86] transition-colors duration-150 ease-out hover:text-[#E9E1DE]"
       >
         {nextVal}
       </button>
@@ -267,15 +267,15 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
             aria-hidden="true"
             className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 ease-out ${
               status === 'unlocked'
-                ? 'bg-[#34D399]'
+                ? 'bg-[#5EDBC1]'
                 : status === 'error'
-                  ? 'bg-[#FF4D6A]'
-                  : 'bg-[#E11D48]'
+                  ? 'bg-[#FFB4AB]'
+                  : 'bg-[#FFB4A1]'
             }`}
           />
           <span
-            className={`truncate text-xs font-semibold tracking-[0.06em] uppercase transition-colors duration-150 ease-out ${
-              status === 'error' ? 'text-[#FF4D6A]' : 'text-[#F8F4FC]'
+            className={`truncate text-xs font-medium tracking-[0.06em] uppercase transition-colors duration-150 ease-out ${
+              status === 'error' ? 'text-[#FFB4AB]' : 'text-[#E9E1DE]'
             }`}
           >
             {status === 'error' ? errorMessage : 'Код доступа'}
@@ -289,22 +289,22 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
             onClick={() => setShowHints((prev) => !prev)}
             aria-label={showHints ? 'Закрыть подсказки' : 'Подсказки к коду'}
             aria-expanded={showHints}
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#DBC1BA] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS}`}
           >
             <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
           </button>
         )}
       </div>
 
-      {/* Centerpiece: Refractive Caustic Core + Layered Optical Glass Plates + 4 Cylindrical Drums */}
+      {/* Centerpiece: Warm Terracotta Ambient Glow + Echo Pane + 4 Glass Drums */}
       <div className="relative flex w-full max-w-[348px] flex-col items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-6 rounded-[40px] bg-[radial-gradient(60%_55%_at_24%_40%,rgba(147,51,234,0.42),transparent_70%),radial-gradient(60%_55%_at_78%_60%,rgba(225,29,72,0.42),transparent_70%)] blur-xl"
+          className="pointer-events-none absolute -inset-4 rounded-[32px] bg-[#E07A5F]/15 blur-2xl"
         />
         <div
           aria-hidden="true"
-          className="glass-pane-echo pointer-events-none absolute -top-4 -right-2.5 -left-2.5 bottom-4 rounded-[32px]"
+          className="glass-pane-echo pointer-events-none absolute -top-3 -right-2 -left-2 bottom-3 rounded-[28px]"
         />
 
         <motion.div
@@ -314,36 +314,36 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
           transition={{ duration: 0.3, ease: 'easeOut' }}
           className="glass-panel relative z-10 w-full rounded-[28px] p-3"
         >
-          {/* Optical horizontal lens alignment rail across center digits */}
+          {/* Center horizontal warm peach laser line */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
+            className="pointer-events-none absolute inset-x-2 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between"
           >
             <span
               className={`h-3 w-1 rounded-full transition-colors duration-150 ease-out ${
                 status === 'error'
-                  ? 'bg-[#FF4D6A]'
+                  ? 'bg-[#FFB4AB]'
                   : status === 'unlocked'
-                    ? 'bg-[#34D399]'
-                    : 'bg-[#A855F7]'
+                    ? 'bg-[#5EDBC1]'
+                    : 'bg-[#FFB4A1]'
               }`}
             />
             <span
               className={`h-[1px] flex-1 transition-colors duration-150 ease-out ${
                 status === 'error'
-                  ? 'bg-[#FF4D6A]/45'
+                  ? 'bg-[#FFB4AB]/50'
                   : status === 'unlocked'
-                    ? 'bg-[#34D399]/45'
-                    : 'bg-gradient-to-r from-[#A855F7]/50 via-[#F43F5E]/40 to-[#E11D48]/50'
+                    ? 'bg-[#5EDBC1]/50'
+                    : 'bg-gradient-to-r from-[#FFB4A1]/60 via-[#E07A5F]/45 to-[#FFB4A1]/60'
               }`}
             />
             <span
               className={`h-3 w-1 rounded-full transition-colors duration-150 ease-out ${
                 status === 'error'
-                  ? 'bg-[#FF4D6A]'
+                  ? 'bg-[#FFB4AB]'
                   : status === 'unlocked'
-                    ? 'bg-[#34D399]'
-                    : 'bg-[#E11D48]'
+                    ? 'bg-[#5EDBC1]'
+                    : 'bg-[#FFB4A1]'
               }`}
             />
           </div>
@@ -368,13 +368,13 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
         <button
           type="button"
           onClick={() => attemptUnlock(digits)}
-          className={`glass-btn-primary font-display min-h-[54px] w-full rounded-full text-sm font-bold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS}`}
+          className={`glass-btn-primary min-h-[54px] w-full rounded-full text-sm font-semibold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS}`}
         >
           Открыть
         </button>
 
         {SITE_CONFIG.previewMode && (
-          <span className="glass-pill tabular-nums inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium text-[#CFC3E0]">
+          <span className="glass-pill font-mono-code tabular-nums inline-flex items-center rounded-full px-4 py-1 text-xs font-medium text-[#DBC1BA]">
             {SITE_CONFIG.accessCode}
           </span>
         )}
@@ -414,10 +414,10 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
                     transition: { duration: 0.15, ease: 'easeOut' },
                   }
             }
-            className="absolute inset-0 z-30 flex origin-top-right flex-col justify-between overflow-y-auto overscroll-contain bg-[#09060E]/92 px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(26px,env(safe-area-inset-bottom))] backdrop-blur-2xl"
+            className="absolute inset-0 z-30 flex origin-top-right flex-col justify-between overflow-y-auto overscroll-contain bg-[#120F0E]/92 px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(26px,env(safe-area-inset-bottom))] backdrop-blur-2xl"
           >
             <div className="glass-pill flex min-h-[48px] items-center justify-between rounded-full py-1 pr-1.5 pl-4">
-              <span className="font-display text-xs font-bold tracking-[0.08em] text-[#F8F4FC] uppercase">
+              <span className="text-xs font-semibold tracking-[0.06em] text-[#E9E1DE] uppercase">
                 Подсказки к коду
               </span>
               <button
@@ -425,19 +425,19 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
                 type="button"
                 onClick={closeHints}
                 aria-label="Закрыть подсказки"
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-[#CFC3E0] hover:bg-white/10 hover:text-[#F8F4FC] ${PRESS_SCALE_CLASS}`}
+                className={`flex h-10 w-10 items-center justify-center rounded-full text-[#DBC1BA] hover:bg-[#2D2928] hover:text-[#F2E9E4] ${PRESS_SCALE_CLASS}`}
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
 
-            <ol className="glass-panel my-5 flex flex-col divide-y divide-white/10 rounded-[24px] px-5 py-2">
+            <ol className="glass-panel my-5 flex flex-col divide-y divide-[#55423E]/35 rounded-[24px] px-5 py-2">
               {SITE_CONFIG.lockHints.map((hint, idx) => (
                 <li key={idx} className="flex items-start gap-3.5 py-4">
-                  <span className="glass-well font-display tabular-nums mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#FF4D6A]">
+                  <span className="glass-well font-mono-code tabular-nums mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium text-[#FFB4A1]">
                     {idx + 1}
                   </span>
-                  <span className="text-pretty text-sm leading-relaxed text-[#F8F4FC]">
+                  <span className="text-pretty text-sm leading-relaxed text-[#E9E1DE]">
                     {hint}
                   </span>
                 </li>
@@ -447,7 +447,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlock }) => {
             <button
               type="button"
               onClick={closeHints}
-              className={`glass-btn-soft font-display min-h-[50px] w-full rounded-full text-xs font-bold tracking-[0.08em] uppercase ${PRESS_SCALE_CLASS}`}
+              className={`glass-btn-soft min-h-[50px] w-full rounded-full text-xs font-semibold tracking-[0.06em] uppercase ${PRESS_SCALE_CLASS}`}
             >
               К замку
             </button>

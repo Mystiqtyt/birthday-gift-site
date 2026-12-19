@@ -1,23 +1,26 @@
-# Design System — Smoked Optical Glass 18 (Black · Purple · Red Gradient)
+# Design System — Warm Obsidian & Terracotta Editorial Glass (Stitch)
 
 ## Visual Direction
-**Smoked Optical Frosted Glass / Dark Crystal Hardware.** Preserves the exact Optical Glass architecture — floating pill navigation bars, translucent frosted cards with crisp top specular rims, recessed tactile wells, cylindrical combination drums, rotary hardware dials, and concentric radii — rendered in a rich three-color **black → deep purple → crimson red** gradient palette.
+**Warm Obsidian / Terracotta-Peach Editorial Glass.** Deep espresso-charcoal canvas (`#120F0E`) with soft terracotta (`#E07A5F`) and sienna (`#683E33`) ambient refraction behind translucent frosted obsidian glass cards (`#1C1715/80`), paired with editorial `Playfair Display` headlines in warm cream (`#F2E9E4`), `Raleway` UI controls, `Spline Sans Mono` tabular codes, and tactile warm peach (`#FFB4A1` / `#5D1805`) pill CTAs.
 
 ## Palette
-### Main Chapters (Obsidian · Violet · Crimson)
-- `#060409 → #19092B → #340819` — Outer studio canvas three-color gradient
-- `#07050B → #1C0A33 → #430A1E → #0A060F` — Primary 9:16 stage with soft violet (`rgba(147,51,234,0.38)`) and crimson (`rgba(220,24,56,0.38)`) refractive caustics
-- `rgba(28,14,44,0.68) → rgba(13,8,22,0.78) → rgba(42,10,24,0.68)` — Smoked frosted glass surface (`backdrop-filter: blur(22px) saturate(165%)`, crisp white top highlight)
-- `#06030A → #0F0818 → #160A22` — Recessed dark obsidian hardware wells
-- `#160922 → #6B1A99 → #C81632` — Three-color gradient primary pill CTA (`#FFFFFF` text, ≥ 5.4:1 contrast across all stops)
-- `#F8F4FC` / `#CFC3E0` / `#B09EC8` — Primary, secondary, and muted high-contrast inks (≥ 7.2:1 on smoked glass panels)
-- `#A855F7 → #F43F5E` — Purple-to-crimson optical progress tracks, scan arcs, waveforms, and divider accents
-- `#FF4D6A` / `#34D399` — Alert / verified truth status accents
+- `#120F0E` — Warm obsidian stage background (`#100E0D` outer studio ground)
+- `#1C1715` — Translucent smoked glass surfaces & floating pills (`rgba(28,23,21,0.8)`)
+- `#221F1E` / `#2D2928` — Elevated tactile soft controls and hover surfaces
+- `#55423E` — Warm espresso-umber hairline borders (`outline-variant`)
+- `#F2E9E4` — Warm cream display headlines & active combination lock numerals
+- `#E9E1DE` / `#DBC1BA` / `#A38B86` — Primary, warm-blush secondary, and muted labels
+- `#FFB4A1` (`on-primary: #5D1805`) — Luminous terracotta-peach primary CTA pill, laser alignment wire, scan rings, and active indicators (`7.7:1` AAA contrast)
+- `#E07A5F` / `#683E33` — Soft ambient terracotta/sienna refraction glows behind glass panels
+- `#5EDBC1` — Mint-jade verified truth / unlocked status accent
+- `#FFB4AB` (`#93000A` container) — Soft coral error / lie verdict accent
 
-### Romantic Chapter (`mood: 'romantic'`)
-- Deeper velvet crimson & wine-purple shift within the same obsidian–purple–red family (`#08040B → #270A32 → #520C26`), warm rose-ivory inks (`#FDF2F7`, `#E6C6D6`, `#C99FB5`), and `Cormorant Garamond` display voice.
+## Typography
+- **Display:** `Playfair Display` (`600` / `700`, italic `500` / `600` in romantic chapter) — expressive editorial Cyrillic serif for headlines, letters, and lock numerals.
+- **Body / Controls:** `Raleway` (`400` / `500` / `600` / `700`) — clean geometric-humanist sans for body copy and tracked uppercase pill labels.
+- **Codes / Counters:** `Spline Sans Mono` (`500` / `600`, `tabular-nums`) for codes, counters, and timers.
 
-## Typography, Layout & Motion
-- **Typography:** `Manrope` (700/800), `Golos Text` (400/500/600, `tabular-nums`), `Cormorant Garamond` (500/600 italic & roman).
-- **Layout:** Identical mobile `9:16` full-screen portrait + centered floating bottom glass dock + desktop `9:16` glass slab (`max-w-[430px]`, `rounded-[34px]`).
-- **Motion:** Strict `better-motion` system (`scale: 0.96` press, `bounce: 0` springs, `IconSwap` cross-fades, `layoutId` shared indicators, `ResizeObserver` measured heights, `suppressThemeTransitions()`, `prefers-reduced-motion` support).
+## Layout & Motion
+- **Mobile (`< 768px`):** Edge-to-edge `100dvh` portrait stage, safe-area aware top glass pill bar & centered bottom navigation pill dock.
+- **Desktop (`>= 768px`):** Centered `9:16` floating glass slab (`max-w-[430px]`, `rounded-[34px]`) with external floating pill navigator.
+- **Motion:** Strict `better-motion` tokens (`scale: 0.96` press, `bounce: 0` springs, `IconSwap`, `layoutId` shared indicators, `ResizeObserver` measured heights, `suppressThemeTransitions()`, `prefers-reduced-motion`).
